@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 interface FAQItem {
   question: string;
@@ -14,22 +15,22 @@ export default function FAQ() {
     {
       question: "¿Cómo publico una mascota perdida?",
       answer:
-        "Hacé click en el botón de registrar reporte, logeate con tu cuenta, subí una foto clara de tu animal, indicá la zona exacta de Bernal/Quilmes donde se perdió y dejá un teléfono de contacto.",
+        'Tocá "Perdí a mi mascota", ingresá con tu cuenta, subí una foto clara, indicá en qué parte de Bernal se perdió y dejá cómo contactarte.',
     },
     {
-      question: "¿La aplicación tiene algún costo?",
+      question: "¿Tiene algún costo?",
       answer:
-        "No, Bercky es 100% gratuita y colaborativa. El objetivo es ayudar a que los animalitos vuelvan con sus familias lo antes posible.",
+        "No. Bercky es gratis y colaborativa. La idea es que los animales vuelvan con sus familias lo antes posible.",
     },
     {
       question: "Encontré un perro en la calle, ¿qué hago?",
       answer:
-        "Podés crear una publicación de tránsito o hallazgo en nuestra sección de reportes. Intentá retenerlo si es seguro, sacale una foto y subila detallando la intersección de calles para que sus dueños lo reconozcan.",
+        'Si es seguro, retenelo, sacale una foto y publicalo en "Encontré o vi uno" con la esquina donde lo viste, para que sus dueños lo reconozcan.',
     },
     {
       question: "¿Cómo puedo colaborar con los refugios de Bernal?",
       answer:
-        "En la sección de refugios tenés los accesos directos a sus redes oficiales. Podés ayudarlos donando, alimento balanceado, mantas o postulándote como hogar de tránsito temporal.",
+        "En la sección de refugios tenés sus redes. Podés ayudar con donaciones, alimento balanceado, mantas o siendo hogar de tránsito.",
     },
   ];
 
@@ -38,38 +39,32 @@ export default function FAQ() {
   };
 
   return (
-    <section className="mx-auto mt-16 max-w-4xl px-4">
-      <h2 className="mb-8 text-center text-xl font-semibold text-zinc-200 sm:text-2xl">
-        Preguntas Frecuentes
+    <section className="mx-auto flex max-w-6xl flex-wrap gap-4 px-5 pt-4 pb-10 sm:gap-8 sm:px-8 sm:pb-18">
+      <h2 className="font-display text-foreground flex-[1_1_260px] text-[25px] font-extrabold tracking-[-0.015em] sm:text-[34px]">
+        Preguntas frecuentes
       </h2>
-      <div className="space-y-4">
+      <div className="flex min-w-0 flex-[2_1_480px] flex-col gap-2.5">
         {faqData.map((item, index) => {
           const isOpen = openIndex === index;
           return (
-            <div
-              key={index}
-              className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/30 backdrop-blur-sm transition-colors duration-200"
-            >
+            <div key={index} className="overflow-hidden rounded-[14px] border">
               <button
+                type="button"
                 onClick={() => toggleFAQ(index)}
-                className="flex w-full items-center justify-between p-5 text-left font-medium text-zinc-300 transition-colors hover:text-emerald-400"
+                aria-expanded={isOpen}
+                className="text-foreground flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-[15px] font-semibold sm:px-5 sm:py-4 sm:text-base"
               >
                 <span>{item.question}</span>
-                <span
-                  className={`text-xl transition-transform duration-200 ${isOpen ? "rotate-180 text-emerald-400" : "text-zinc-500"}`}
-                >
-                  ▼
-                </span>
+                <ChevronDown
+                  className={`text-muted-foreground size-[18px] shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                  strokeWidth={2}
+                />
               </button>
-              <div
-                className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                  isOpen
-                    ? "max-h-40 border-t border-zinc-800/50 p-5 text-zinc-400"
-                    : "max-h-0"
-                }`}
-              >
-                <p className="text-sm leading-relaxed">{item.answer}</p>
-              </div>
+              {isOpen && (
+                <p className="text-muted-foreground px-4 pb-3.5 text-sm leading-relaxed sm:px-5 sm:pb-4 sm:text-[15px]">
+                  {item.answer}
+                </p>
+              )}
             </div>
           );
         })}

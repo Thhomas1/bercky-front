@@ -1,81 +1,54 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
-import { Separator } from "@/components/ui/separator";
+import { motion } from "motion/react";
+import { Eye, Megaphone } from "lucide-react";
 
 export const Titles = () => {
-  const [index, setIndex] = useState(0);
-
-  const words = ["animal", "perrito", "gatito", "pichi", "michu", "amigo"];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prevIndex) => (prevIndex + 1) % words.length);
-    }, 2000);
-    return () => clearInterval(interval);
-  }, [words.length]);
-
   return (
-    <>
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="flex flex-col items-center px-4 py-16 text-center sm:py-24"
-      >
-        <h1 className="font-display text-foreground flex min-h-[7rem] flex-col items-center justify-center gap-x-3 gap-y-1 text-4xl font-bold tracking-tight sm:min-h-0 sm:flex-row sm:text-5xl md:text-6xl">
-          <span>Buscá a tu</span>
-          <span className="relative inline-block h-[1.2em] w-full overflow-hidden text-center sm:w-[260px] sm:text-left md:w-[320px]">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={words[index]}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="block w-full translate-y-[3px] transform bg-gradient-to-r from-blue-600 via-blue-400 to-sky-400 bg-clip-text font-extrabold text-transparent sm:w-auto"
-              >
-                {words[index]}
-              </motion.span>
-            </AnimatePresence>
-          </span>
+    <motion.section
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      className="mx-auto flex max-w-6xl flex-wrap items-center gap-6 px-5 pt-6 pb-5 sm:gap-12 sm:px-8 sm:pt-16 sm:pb-12"
+    >
+      <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-3.5 sm:gap-4">
+        <h1 className="font-display text-foreground text-4xl leading-[1.05] font-extrabold tracking-[-0.025em] text-balance sm:text-6xl">
+          Animales que buscan volver a casa en Bernal
         </h1>
-
-        <p className="text-muted-foreground mt-6 max-w-lg text-base leading-relaxed sm:text-lg">
-          Si no lo encontrás acá abajo, subí el reporte y dejá que toda la
-          comunidad te ayude a encontrarlo.
+        <p className="text-muted-foreground max-w-xl text-base leading-relaxed sm:text-lg">
+          Si perdiste a tu mascota o viste una suelta, avisale al barrio en un
+          minuto.
         </p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
-          className="mt-10 flex w-full flex-wrap items-center justify-center gap-4 sm:w-auto"
-        >
-          <Link
-            href="/report/create"
-            className="group flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500 px-6 py-3 text-sm font-semibold text-zinc-950 shadow-lg shadow-emerald-500/20 transition-all duration-200 hover:scale-102 hover:bg-emerald-400 active:scale-98 sm:w-auto"
-          >
-            <span>📢</span>
-            <span>Registrar Reporte</span>
-          </Link>
-
-          <Link
-            href="/report"
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900/40 px-6 py-3 text-sm font-semibold text-zinc-200 transition-all duration-200 hover:border-zinc-700 hover:bg-zinc-900/80 hover:text-white sm:w-auto"
-          >
-            <span>🗺️</span>
-            <span>Ver Reportes</span>
-          </Link>
-        </motion.div>
-      </motion.div>
-
-      <div className="flex justify-center">
-        <Separator className="mb-10 w-3.5" />
       </div>
-    </>
+
+      <div className="grid min-w-0 flex-[1_1_360px] grid-cols-2 gap-2.5 sm:gap-3">
+        <Link
+          href="/report/create"
+          className="bg-brand flex min-h-30 flex-col justify-between gap-5 rounded-[20px] p-4 text-white transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] sm:min-h-40 sm:p-5"
+        >
+          <Megaphone className="size-6 sm:size-7" strokeWidth={2} />
+          <span className="flex flex-col gap-0.5">
+            <span className="font-display text-lg leading-tight font-bold sm:text-[22px]">
+              Perdí a mi mascota
+            </span>
+            <span className="text-sm opacity-85">Publicá el aviso</span>
+          </span>
+        </Link>
+        <Link
+          href="/report/create"
+          className="bg-brand-soft text-brand flex min-h-30 flex-col justify-between gap-5 rounded-[20px] p-4 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98] sm:min-h-40 sm:p-5"
+        >
+          <Eye className="size-6 sm:size-7" strokeWidth={2} />
+          <span className="flex flex-col gap-0.5">
+            <span className="font-display text-lg leading-tight font-bold sm:text-[22px]">
+              Encontré o vi uno
+            </span>
+            <span className="text-muted-foreground text-sm">Avisá dónde</span>
+          </span>
+        </Link>
+      </div>
+    </motion.section>
   );
 };
 

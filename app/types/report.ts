@@ -13,6 +13,8 @@ export interface Report {
   animal_id: number;
   createdat: string;
   status?: Status | null;
+  animal_name?: string | null;
+  animal_type?: string | null;
 }
 
 export interface ReportLocation {

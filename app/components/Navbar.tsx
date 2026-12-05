@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogOut } from "lucide-react";
+import { LogOut, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/lib/supa";
 
@@ -41,13 +41,19 @@ export const Navbar = () => {
 
   return (
     <header className="border-border bg-background/80 sticky top-0 z-40 border-b backdrop-blur-md">
-      <div className="mx-auto flex items-center justify-between px-4 py-4 sm:px-6">
-        <Link
-          href="/"
-          className="font-display text-foreground text-2xl sm:text-3xl"
-        >
-          Bercky
-        </Link>
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8 sm:py-4">
+        <div className="flex items-center gap-2.5 sm:gap-3.5">
+          <Link
+            href="/"
+            className="font-display text-brand text-[27px] font-extrabold tracking-[-0.02em] sm:text-3xl"
+          >
+            Bercky
+          </Link>
+          <span className="bg-brand-soft text-brand flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[13px] font-semibold">
+            <MapPin className="size-3.5" strokeWidth={2.2} />
+            Bernal
+          </span>
+        </div>
         {!isLoading && (
           <div className="flex items-center gap-4">
             {isLoggedIn ? (
@@ -62,12 +68,17 @@ export const Navbar = () => {
             ) : (
               <div className="flex items-center gap-3">
                 <Link href="/auth/login">
-                  <Button variant="ghost" className="text-muted-foreground">
+                  <Button
+                    variant="ghost"
+                    className="text-brand rounded-xl px-3 text-[15px] tracking-normal normal-case"
+                  >
                     Ingresar
                   </Button>
                 </Link>
-                <Link href="/auth/register">
-                  <Button>Registrarse</Button>
+                <Link href="/auth/register" className="hidden sm:block">
+                  <Button className="rounded-xl text-[15px] tracking-normal normal-case">
+                    Registrarse
+                  </Button>
                 </Link>
               </div>
             )}

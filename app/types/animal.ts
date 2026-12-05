@@ -10,10 +10,15 @@ export interface Animal {
   age: number;
 }
 export const statusStyles: Record<Status, string> = {
-  [Status.Perdido]: "bg-red-500/10 text-red-600 dark:text-red-400",
-  [Status.Encontrado]:
-    "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  [Status.Transito]: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  [Status.Perdido]: "bg-lost-soft text-lost",
+  [Status.Encontrado]: "bg-found-soft text-found",
+  [Status.Transito]: "bg-transit-soft text-transit",
+};
+
+export const statusNames: Record<Status, string> = {
+  [Status.Perdido]: "Perdido",
+  [Status.Encontrado]: "Encontrado",
+  [Status.Transito]: "En tránsito",
 };
 
 export const statusLabels: Record<Status, string> = {

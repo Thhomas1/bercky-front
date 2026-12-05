@@ -1,49 +1,17 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import {
-  Geist,
-  Geist_Mono,
-  Noto_Sans,
-  Playfair_Display,
-} from "next/font/google";
+import { Figtree, Gabarito, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "./lib/utils";
 import Providers from "./providers";
 import { Toaster } from "sonner";
 
-const paquito = localFont({
-  src: [
-    {
-      path: "../public/fonts/Paquito-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/Paquito-Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../public/fonts/Paquito-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-  variable: "--font-paquito",
-  display: "swap",
-});
-
-const playfairDisplayHeading = Playfair_Display({
+const gabarito = Gabarito({
   subsets: ["latin"],
-  variable: "--font-heading",
+  weight: ["600", "700", "800", "900"],
+  variable: "--font-display",
 });
 
-const notoSans = Noto_Sans({ subsets: ["latin"], variable: "--font-sans" });
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -62,17 +30,14 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="es"
       className={cn(
-        "dark",
         "h-full",
         "antialiased",
-        paquito.variable,
-        geistSans.variable,
-        geistMono.variable,
         "font-sans",
-        notoSans.variable,
-        playfairDisplayHeading.variable,
+        gabarito.variable,
+        figtree.variable,
+        geistMono.variable,
       )}
     >
       <body className="flex min-h-full flex-col">
