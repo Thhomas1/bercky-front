@@ -28,3 +28,21 @@ export interface UpdateUser {
   phonenumber?: string;
   zone?: string;
 }
+
+export interface Profile {
+  id: number;
+  name: string;
+  lastname?: string | null;
+  phonenumber?: string | null;
+  zone?: string | null;
+  mail?: string | null;
+  photo?: string | null;
+}
+
+export interface PublicUser {
+  id: number;
+  name: string;
+  lastname?: string | null;
+  zone?: string | null;
+  photo?: string | null;
+}

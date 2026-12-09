@@ -59,7 +59,7 @@ export const CommentList = ({
 
   return (
     <section className="flex flex-col gap-3.5">
-      <h2 className="font-display text-foreground text-[22px] font-extrabold tracking-[-0.01em] lg:text-[26px]">
+      <h2 className="font-display text-foreground text-[22px] font-extrabold tracking-[-0.01em] sm:text-[26px] lg:text-[30px]">
         Comentarios
       </h2>
 
@@ -192,7 +192,7 @@ const CommentRow = ({
             </div>
           </div>
         ) : (
-          <p className="text-muted-foreground text-[15px] leading-relaxed break-words">
+          <p className="text-muted-foreground text-[15px] leading-relaxed break-words sm:text-base">
             {comment.content}
           </p>
         )}

@@ -7,11 +7,11 @@ import { motion } from "motion/react";
 import type { Report } from "@/types/report";
 import { Status } from "@/types/enums";
 import { statusNames, statusStyles } from "@/types/animal";
-import { timeAgo } from "@/lib/report";
+import { isKnown, timeAgo } from "@/lib/report";
 
 export const ReportCard = ({ report }: { report: Report }) => {
   const animalName =
-    report.animal_name?.trim() ||
+    (isKnown(report.animal_name) && report.animal_name) ||
     (report.animal_type
       ? `${report.animal_type.charAt(0).toUpperCase()}${report.animal_type.slice(1)} sin nombre`
       : `Mascota #${report.animal_id}`);

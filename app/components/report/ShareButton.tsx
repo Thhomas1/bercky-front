@@ -37,7 +37,7 @@ export const ShareButton = ({
       type="button"
       onClick={handleShare}
       className={cn(
-        "bg-brand-soft text-brand hover:bg-brand-soft/70 flex h-12 items-center justify-center gap-2 rounded-[14px] text-[15px] font-semibold transition-colors active:scale-[0.98]",
+        "bg-brand-soft text-brand hover:bg-brand-soft/70 flex h-12 items-center justify-center gap-2 rounded-[14px] text-[15px] font-semibold transition-colors active:scale-[0.98] sm:h-14 sm:text-[17px]",
         className,
       )}
     >

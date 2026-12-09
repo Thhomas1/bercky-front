@@ -62,16 +62,17 @@ export const ReportPreview = ({ id: reportId }: { id: number }) => {
   const shareText = `${headline(status, report.animal)}${description ? ` (${description})` : ""} en ${report.zonereport || "Bernal"}.`;
 
   return (
-    <div className="mx-auto max-w-6xl pb-28 sm:px-8 sm:pt-8 lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-x-10 lg:pb-16">
+    <div className="mx-auto pb-28 sm:max-w-2xl sm:px-8 sm:pt-8 lg:grid lg:max-w-7xl lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-12 lg:pt-10 lg:pb-16">
       <div className="lg:col-start-1 lg:row-start-1">
         <ReportHero photo={report.photo} alt={`Foto de ${label}`} />
       </div>
 
-      <aside className="flex flex-col gap-4 px-5 pt-[18px] sm:px-0 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:gap-[18px] lg:self-start lg:pt-0">
+      <aside className="flex flex-col gap-4 px-5 pt-[18px] sm:gap-5 sm:px-0 sm:pt-6 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:gap-6 lg:self-start lg:pt-0">
         <ReportHeader
           status={status}
           animal={report.animal}
           author={author}
+          authorId={report.user?.id}
           createdat={report.createdat}
         />
         <LastSeenCard
@@ -95,13 +96,13 @@ export const ReportPreview = ({ id: reportId }: { id: number }) => {
         />
       </aside>
 
-      <div className="flex flex-col gap-7 px-5 pt-7 sm:px-0 lg:col-start-1 lg:row-start-2 lg:gap-9 lg:pt-9">
+      <div className="flex flex-col gap-7 px-5 pt-7 sm:gap-9 sm:px-0 sm:pt-10 lg:col-start-1 lg:row-start-2 lg:gap-11 lg:pt-11">
         {report.description?.trim() && (
           <section className="flex flex-col gap-2">
-            <h2 className="font-display text-foreground text-[22px] font-extrabold tracking-[-0.01em] lg:text-[26px]">
+            <h2 className="font-display text-foreground text-[22px] font-extrabold tracking-[-0.01em] sm:text-[26px] lg:text-[30px]">
               {storyTitle[status]}
             </h2>
-            <p className="text-muted-foreground max-w-2xl text-base leading-relaxed lg:text-[17px]">
+            <p className="text-muted-foreground max-w-2xl text-base leading-relaxed sm:text-[17px] lg:text-lg">
               {report.description}
             </p>
           </section>

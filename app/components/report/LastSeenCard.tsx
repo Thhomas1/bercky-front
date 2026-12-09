@@ -37,16 +37,16 @@ export const LastSeenCard = ({
     : capitalizeFirst(timeAgo(createdat));
 
   return (
-    <section className="bg-muted overflow-hidden rounded-[20px] lg:rounded-[22px]">
-      <div className="flex flex-col gap-0.5 px-4 pt-3.5 pb-3 lg:px-[18px] lg:pt-4">
-        <span className="text-muted-foreground text-[13px] font-semibold lg:text-sm">
+    <section className="bg-muted overflow-hidden rounded-[20px] sm:rounded-3xl">
+      <div className="flex flex-col gap-0.5 px-4 pt-3.5 pb-3 sm:gap-1 sm:px-5 sm:pt-[18px] sm:pb-4">
+        <span className="text-muted-foreground text-[13px] font-semibold sm:text-[15px]">
           {title}
         </span>
-        <span className="font-display text-foreground text-xl font-bold lg:text-[22px]">
+        <span className="font-display text-foreground text-xl font-bold sm:text-2xl lg:text-[26px]">
           {place || "Lugar sin indicar"}
         </span>
         {when && (
-          <span className="text-muted-foreground text-sm lg:text-[15px]">
+          <span className="text-muted-foreground text-sm sm:text-base">
             {when}
           </span>
         )}
@@ -57,7 +57,7 @@ export const LastSeenCard = ({
             lat={location.lat}
             lng={location.lng}
             label={`Mapa de dónde está ${label}`}
-            height="h-44 lg:h-52"
+            height="h-44 sm:h-56 lg:h-64"
           />
         </div>
       )}

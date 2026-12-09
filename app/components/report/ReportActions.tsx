@@ -22,7 +22,7 @@ interface ReportActionsProps {
 }
 
 const primaryClass =
-  "bg-brand font-display flex h-14 w-full items-center justify-center gap-2.5 rounded-2xl text-[19px] font-bold text-white transition-transform active:scale-[0.98] lg:h-[58px] lg:text-xl";
+  "bg-brand font-display flex h-14 w-full items-center justify-center gap-2.5 rounded-2xl text-[19px] font-bold text-white transition-transform active:scale-[0.98] sm:h-16 sm:text-[22px]";
 
 export const ReportActions = ({
   reportId,
@@ -55,7 +55,7 @@ export const ReportActions = ({
           text={shareText}
           url={shareUrl}
           label="Compartir el reporte"
-          className="bg-brand font-display hover:bg-brand/90 h-14 rounded-2xl text-[19px] font-bold text-white"
+          className="bg-brand font-display hover:bg-brand/90 h-14 rounded-2xl text-[19px] font-bold text-white sm:h-16 sm:text-[22px]"
         />
         <Link
           href={`/report/${reportId}/edit`}

@@ -29,7 +29,7 @@ export const useUpdateUser = (id: number) => {
       return res.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["user-profile"] });
+      queryClient.invalidateQueries({ queryKey: ["profile"] });
     },
   });
 };

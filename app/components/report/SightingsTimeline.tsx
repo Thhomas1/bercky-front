@@ -27,7 +27,7 @@ export const SightingsTimeline = ({
   return (
     <section className="flex flex-col gap-3.5">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-display text-foreground text-[22px] font-extrabold tracking-[-0.01em] lg:text-[26px]">
+        <h2 className="font-display text-foreground text-[22px] font-extrabold tracking-[-0.01em] sm:text-[26px] lg:text-[30px]">
           Avistamientos
         </h2>
         {neighbours > 0 && (
@@ -104,10 +104,14 @@ const TimelineItem = ({
       {!last && <span className="bg-border my-1 w-0.5 flex-1" />}
     </div>
     <div className="flex min-w-0 flex-col gap-0.5 pb-5">
-      <span className="text-foreground text-base font-bold">{title}</span>
-      <span className="text-muted-foreground text-sm">{meta}</span>
+      <span className="text-foreground text-base font-bold sm:text-lg">
+        {title}
+      </span>
+      <span className="text-muted-foreground text-sm sm:text-[15px]">
+        {meta}
+      </span>
       {note && (
-        <p className="text-muted-foreground mt-0.5 text-[15px] leading-relaxed">
+        <p className="text-muted-foreground mt-0.5 text-[15px] leading-relaxed sm:text-[17px]">
           {note}
         </p>
       )}
