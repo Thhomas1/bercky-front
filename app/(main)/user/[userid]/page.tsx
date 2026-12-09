@@ -23,7 +23,9 @@ export default function UserProfilePage() {
   if (isError || !user || isNaN(userId)) {
     return (
       <div className="flex flex-col items-center justify-center space-y-4 p-10">
-        <p className="text-red-400">No se pudo cargar el perfil del usuario.</p>
+        <p className="text-destructive">
+          No se pudo cargar el perfil del usuario.
+        </p>
         <Button variant="outline" onClick={() => router.back()}>
           Volver atrás
         </Button>

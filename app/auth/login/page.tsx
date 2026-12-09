@@ -67,7 +67,9 @@ export const Login = () => {
     <div className="flex min-h-screen w-full">
       <div className="flex w-full items-center justify-center px-6 py-12 sm:px-10 md:w-1/2 md:px-12 lg:px-16">
         <div className="w-full max-w-md">
-          <h1 className="font-display text-foreground text-3xl">Bercky</h1>
+          <h1 className="font-display text-brand text-4xl font-extrabold tracking-[-0.02em]">
+            Bercky
+          </h1>
           <p className="text-muted-foreground mt-2 max-w-xs text-sm leading-relaxed">
             Iniciá sesión para ver los reportes en nuestro pueblo
           </p>
@@ -133,8 +135,8 @@ export const Login = () => {
 
           <div className="my-5 flex items-center gap-3">
             <span className="bg-border h-px flex-1" />
-            <span className="text-muted-foreground text-xs uppercase">
-              o registrate + rapido
+            <span className="text-muted-foreground text-sm">
+              o entrá más rápido con
             </span>
             <span className="bg-border h-px flex-1" />
           </div>

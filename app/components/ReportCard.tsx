@@ -7,16 +7,7 @@ import { motion } from "motion/react";
 import type { Report } from "@/types/report";
 import { Status } from "@/types/enums";
 import { statusNames, statusStyles } from "@/types/animal";
-
-const timeAgo = (date: string) => {
-  const minutes = Math.floor((Date.now() - new Date(date).getTime()) / 60000);
-  if (Number.isNaN(minutes) || minutes < 0) return "";
-  if (minutes < 60) return `hace ${Math.max(minutes, 1)} min`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `hace ${hours} h`;
-  const days = Math.floor(hours / 24);
-  return days === 1 ? "ayer" : `hace ${days} días`;
-};
+import { timeAgo } from "@/lib/report";
 
 export const ReportCard = ({ report }: { report: Report }) => {
   const animalName =

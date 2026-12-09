@@ -61,7 +61,7 @@ export const Navbar = () => {
                 type="button"
                 onClick={handleLogout}
                 aria-label="Cerrar sesión"
-                className="text-muted-foreground flex items-center justify-center rounded-full p-2 transition-colors hover:bg-red-500/10 hover:text-red-500"
+                className="text-muted-foreground hover:bg-lost-soft hover:text-destructive flex items-center justify-center rounded-full p-2 transition-colors"
               >
                 <LogOut className="h-5 w-5" strokeWidth={1.75} />
               </button>

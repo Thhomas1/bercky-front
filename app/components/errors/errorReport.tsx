@@ -13,10 +13,10 @@ export const ErrorReport = () => {
         transition={{ duration: 0.4, type: "spring", bounce: 0.4 }}
         className="flex flex-col items-center"
       >
-        <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-red-500/10">
-          <SearchX className="h-10 w-10 text-red-500" strokeWidth={1.5} />
+        <div className="bg-lost-soft mb-6 flex h-20 w-20 items-center justify-center rounded-full">
+          <SearchX className="text-destructive h-10 w-10" strokeWidth={1.5} />
         </div>
-        <h2 className="text-foreground mb-2 text-2xl font-bold">
+        <h2 className="font-display text-foreground mb-2 text-[28px] font-extrabold tracking-[-0.02em]">
           ¡Ups! Reporte no encontrado
         </h2>
         <p className="text-muted-foreground mb-8 max-w-sm text-sm leading-relaxed">
@@ -24,7 +24,7 @@ export const ErrorReport = () => {
         </p>
         <Link
           href="/"
-          className="group flex items-center justify-center gap-2 rounded-xl bg-blue-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all duration-200 hover:scale-[1.02] hover:bg-blue-600 active:scale-95"
+          className="group bg-brand shadow-brand/20 hover:bg-brand/90 flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-95"
         >
           <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           <span>Volver al inicio</span>

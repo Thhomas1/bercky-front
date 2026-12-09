@@ -5,6 +5,8 @@ export interface CommentAuthor {
   name: string;
 }
 
+export type CommentKind = "comentario" | "avistamiento";
+
 export interface Comment {
   id: number;
   content: string;
@@ -12,4 +14,9 @@ export interface Comment {
   user: User;
   createdat: string;
   photo: string | null;
+  kind?: CommentKind | null;
+  place?: string | null;
+  seen_at?: string | null;
+  lat?: number | null;
+  lng?: number | null;
 }

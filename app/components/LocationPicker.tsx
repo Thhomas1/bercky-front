@@ -29,7 +29,7 @@ export default function LocationPicker({
   onChange,
 }: LocationPickerProps) {
   return (
-    <div className="h-64 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+    <div className="border-input h-64 overflow-hidden rounded-xl border">
       <MapContainer
         center={value ? [value.lat, value.lng] : DEFAULT_CENTER}
         zoom={15}

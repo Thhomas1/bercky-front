@@ -78,7 +78,9 @@ export const Register = () => {
     <div className="flex min-h-screen w-full">
       <div className="flex w-full items-center justify-center px-6 py-12 sm:px-10 md:w-1/2 md:px-12 lg:px-16">
         <div className="w-full max-w-md">
-          <h1 className="font-display text-foreground text-3xl">Bercky</h1>
+          <h1 className="font-display text-brand text-4xl font-extrabold tracking-[-0.02em]">
+            Bercky
+          </h1>
           <p className="text-muted-foreground mt-2 max-w-xs text-sm leading-relaxed">
             Creá tu cuenta y empezá a ayudar a reunir familias con sus mascotas.
           </p>

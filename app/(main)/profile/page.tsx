@@ -92,13 +92,13 @@ export default function ProfilePage() {
                 <label className="text-muted-foreground text-sm">Nombre</label>
                 <input
                   type="text"
-                  className="bg-background flex h-10 w-full rounded-md border border-zinc-200 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+                  className="bg-background border-input focus:ring-ring/40 flex h-10 w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                   {...register("name", {
                     required: "El nombre es obligatorio",
                   })}
                 />
                 {errors.name && (
-                  <p className="mt-1 text-xs text-red-500">
+                  <p className="text-destructive mt-1 text-xs">
                     {errors.name.message}
                   </p>
                 )}
@@ -109,13 +109,13 @@ export default function ProfilePage() {
                 </label>
                 <input
                   type="text"
-                  className="bg-background flex h-10 w-full rounded-md border border-zinc-200 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+                  className="bg-background border-input focus:ring-ring/40 flex h-10 w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                   {...register("lastname", {
                     required: "El apellido es obligatorio",
                   })}
                 />
                 {errors.lastname && (
-                  <p className="mt-1 text-xs text-red-500">
+                  <p className="text-destructive mt-1 text-xs">
                     {errors.lastname.message}
                   </p>
                 )}
@@ -128,7 +128,7 @@ export default function ProfilePage() {
                 type="text"
                 disabled
                 value={user.mail}
-                className="bg-muted text-muted-foreground flex h-10 w-full cursor-not-allowed rounded-md border border-zinc-200 px-3 py-2 text-sm dark:border-zinc-800"
+                className="bg-muted text-muted-foreground border-input flex h-10 w-full cursor-not-allowed rounded-md border px-3 py-2 text-sm"
                 title="El email no se puede cambiar por acá"
               />
             </div>
@@ -140,7 +140,7 @@ export default function ProfilePage() {
               <input
                 type="tel"
                 placeholder="Ej: 1123456789"
-                className="bg-background flex h-10 w-full rounded-md border border-zinc-200 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+                className="bg-background border-input focus:ring-ring/40 flex h-10 w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                 {...register("phonenumber", {
                   required:
                     "El teléfono es obligatorio para que puedan contactarte.",
@@ -157,7 +157,7 @@ export default function ProfilePage() {
                 })}
               />
               {errors.phonenumber && (
-                <p className="mt-1 text-xs text-red-500">
+                <p className="text-destructive mt-1 text-xs">
                   {errors.phonenumber.message}
                 </p>
               )}
@@ -169,11 +169,11 @@ export default function ProfilePage() {
               </label>
               <input
                 type="text"
-                className="bg-background flex h-10 w-full rounded-md border border-zinc-200 px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+                className="bg-background border-input focus:ring-ring/40 flex h-10 w-full rounded-md border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                 {...register("zone", { required: "La zona es obligatoria" })}
               />
               {errors.zone && (
-                <p className="mt-1 text-xs text-red-500">
+                <p className="text-destructive mt-1 text-xs">
                   {errors.zone.message}
                 </p>
               )}
@@ -183,7 +183,7 @@ export default function ProfilePage() {
               <button
                 type="submit"
                 disabled={updateUserMutation.isPending}
-                className="flex items-center justify-center gap-2 rounded-lg bg-blue-500 px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-blue-600 disabled:opacity-70"
+                className="bg-brand hover:bg-brand/90 flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white transition-all disabled:opacity-70"
               >
                 {updateUserMutation.isPending ? (
                   <span className="animate-pulse">Guardando...</span>

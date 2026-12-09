@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm, SubmitHandler } from "react-hook-form";
+import { useForm, useWatch, SubmitHandler } from "react-hook-form";
 import { motion } from "motion/react";
 import {
   MapPin,
@@ -23,6 +23,7 @@ import { supabase } from "@/lib/supa";
 import { ACCEPTED_IMAGE_TYPES, validateImage } from "@/lib/utils";
 import { ErrorForm } from "./errors/errorForm";
 import dynamic from "next/dynamic";
+import { KeepDetailTip } from "./report/KeepDetailTip";
 import type { ReportLocation } from "@/types/report";
 
 // leaflet needs window, so it cannot render on the server
@@ -63,6 +64,7 @@ export default function ReportForm() {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm<ReportFormValues>({
     defaultValues: {
@@ -110,6 +112,7 @@ export default function ReportForm() {
   };
 
   const isSubmitting = createReportMutation.isPending;
+  const status = useWatch({ control, name: "status" });
 
   if (!userId) return <ErrorForm />;
 
@@ -122,7 +125,7 @@ export default function ReportForm() {
         className="bg-card w-full max-w-2xl overflow-hidden rounded-2xl border border-black/5 p-6 shadow-lg sm:p-8 dark:border-white/5"
       >
         <div className="mb-8 text-center sm:text-left">
-          <h1 className="text-foreground text-2xl font-bold sm:text-3xl">
+          <h1 className="font-display text-foreground text-[28px] leading-tight font-extrabold tracking-[-0.02em] sm:text-4xl">
             Crear un nuevo reporte
           </h1>
           <p className="text-muted-foreground mt-2 text-sm">
@@ -140,7 +143,7 @@ export default function ReportForm() {
                 (statusOption) => (
                   <label
                     key={statusOption}
-                    className="bg-background hover:bg-muted flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-200 px-4 py-3 text-sm font-medium transition-all has-[:checked]:border-blue-500 has-[:checked]:bg-blue-500/10 has-[:checked]:text-blue-600 dark:border-zinc-800 dark:has-[:checked]:text-blue-400"
+                    className="bg-background hover:bg-muted border-input has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:checked]:text-brand dark:has-[:checked]:text-brand flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition-all"
                   >
                     <input
                       type="radio"
@@ -168,7 +171,7 @@ export default function ReportForm() {
               <input
                 type="text"
                 placeholder="Ej: Firulais"
-                className="bg-background placeholder:text-muted-foreground flex h-11 w-full rounded-xl border border-zinc-200 px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+                className="bg-background placeholder:text-muted-foreground border-input focus:ring-ring/40 flex h-11 w-full rounded-xl border px-4 py-2 text-sm focus:ring-2 focus:outline-none"
                 {...register("animal_name")}
               />
             </div>
@@ -179,7 +182,7 @@ export default function ReportForm() {
                 Tipo de animal *
               </label>
               <select
-                className="bg-background flex h-11 w-full rounded-xl border border-zinc-200 px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+                className="bg-background border-input focus:ring-ring/40 flex h-11 w-full rounded-xl border px-4 py-2 text-sm focus:ring-2 focus:outline-none"
                 {...register("animal_type")}
               >
                 <option value={AnimalType.Perro}>Perro</option>
@@ -196,7 +199,7 @@ export default function ReportForm() {
               <input
                 type="text"
                 placeholder="Ej: Caniche, Mestizo..."
-                className="bg-background placeholder:text-muted-foreground flex h-11 w-full rounded-xl border border-zinc-200 px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+                className="bg-background placeholder:text-muted-foreground border-input focus:ring-ring/40 flex h-11 w-full rounded-xl border px-4 py-2 text-sm focus:ring-2 focus:outline-none"
                 {...register("animal_breed")}
               />
             </div>
@@ -208,7 +211,7 @@ export default function ReportForm() {
                   Tamaño *
                 </label>
                 <select
-                  className="bg-background flex h-11 w-full rounded-xl border border-zinc-200 px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+                  className="bg-background border-input focus:ring-ring/40 flex h-11 w-full rounded-xl border px-4 py-2 text-sm focus:ring-2 focus:outline-none"
                   {...register("animal_size")}
                 >
                   <option value={Size.Peque}>Pequeño</option>
@@ -226,7 +229,7 @@ export default function ReportForm() {
                   type="number"
                   min="0"
                   placeholder="Ej: 3"
-                  className="bg-background placeholder:text-muted-foreground flex h-11 w-full rounded-xl border border-zinc-200 px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+                  className="bg-background placeholder:text-muted-foreground border-input focus:ring-ring/40 flex h-11 w-full rounded-xl border px-4 py-2 text-sm focus:ring-2 focus:outline-none"
                   {...register("animal_age")}
                 />
               </div>
@@ -245,13 +248,13 @@ export default function ReportForm() {
               <input
                 type="text"
                 placeholder="Ej: Centro de Bernal"
-                className="bg-background placeholder:text-muted-foreground flex h-11 w-full rounded-xl border border-zinc-200 px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+                className="bg-background placeholder:text-muted-foreground border-input focus:ring-ring/40 flex h-11 w-full rounded-xl border px-4 py-2 text-sm focus:ring-2 focus:outline-none"
                 {...register("zonereport", {
                   required: "La zona es obligatoria",
                 })}
               />
               {errors.zonereport && (
-                <p className="text-xs text-red-500">
+                <p className="text-destructive text-xs">
                   {errors.zonereport.message}
                 </p>
               )}
@@ -265,13 +268,15 @@ export default function ReportForm() {
               <input
                 type="text"
                 placeholder="Ej: 9 de Julio y Belgrano"
-                className="bg-background placeholder:text-muted-foreground flex h-11 w-full rounded-xl border border-zinc-200 px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+                className="bg-background placeholder:text-muted-foreground border-input focus:ring-ring/40 flex h-11 w-full rounded-xl border px-4 py-2 text-sm focus:ring-2 focus:outline-none"
                 {...register("spotted", {
                   required: "El lugar exacto es obligatorio",
                 })}
               />
               {errors.spotted && (
-                <p className="text-xs text-red-500">{errors.spotted.message}</p>
+                <p className="text-destructive text-xs">
+                  {errors.spotted.message}
+                </p>
               )}
             </div>
           </div>
@@ -282,6 +287,7 @@ export default function ReportForm() {
             </label>
             <LocationPicker value={location} onChange={setLocation} />
           </div>
+          {status !== Status.Perdido && <KeepDetailTip />}
           <div className="space-y-2">
             <label className="text-foreground flex items-center gap-2 text-sm font-semibold">
               <Info className="text-muted-foreground h-4 w-4" />
@@ -290,7 +296,7 @@ export default function ReportForm() {
             <textarea
               rows={3}
               placeholder="Ej: Tiene collar rojo. Es muy asustadizo."
-              className="bg-background placeholder:text-muted-foreground flex w-full resize-none rounded-xl border border-zinc-200 px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+              className="bg-background placeholder:text-muted-foreground border-input focus:ring-ring/40 flex w-full resize-none rounded-xl border px-4 py-3 text-sm focus:ring-2 focus:outline-none"
               {...register("description")}
             />
           </div>
@@ -302,11 +308,11 @@ export default function ReportForm() {
             <input
               type="file"
               accept={ACCEPTED_IMAGE_TYPES}
-              className="bg-background text-muted-foreground flex w-full cursor-pointer rounded-xl border border-zinc-200 px-3 py-2 text-sm file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-blue-500/10 file:px-4 file:py-1.5 file:text-sm file:font-semibold file:text-blue-600 hover:file:bg-blue-500/20 focus:ring-2 focus:ring-blue-500/50 focus:outline-none dark:border-zinc-800"
+              className="bg-background text-muted-foreground border-input file:bg-brand-soft file:text-brand hover:file:bg-brand-soft focus:ring-ring/40 flex w-full cursor-pointer rounded-xl border px-3 py-2 text-sm file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:px-4 file:py-1.5 file:text-sm file:font-semibold focus:ring-2 focus:outline-none"
               {...register("photo", { validate: validateImage })}
             />
             {errors.photo && (
-              <p className="text-xs text-red-500">{errors.photo.message}</p>
+              <p className="text-destructive text-xs">{errors.photo.message}</p>
             )}
           </div>
 
@@ -314,7 +320,7 @@ export default function ReportForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition-all duration-200 hover:scale-[1.02] hover:bg-blue-600 active:scale-95 disabled:pointer-events-none disabled:opacity-70"
+              className="group bg-brand shadow-brand/20 hover:bg-brand/90 flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-95 disabled:pointer-events-none disabled:opacity-70"
             >
               {isSubmitting ? (
                 <span className="animate-pulse">Publicando reporte...</span>
