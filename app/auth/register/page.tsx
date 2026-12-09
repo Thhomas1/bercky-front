@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -13,6 +12,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
+import { AuthAside } from "@/components/auth/AuthAside";
 import GoogleIcon from "../../../public/icons/googleIcon";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supa";
@@ -191,17 +191,7 @@ export const Register = () => {
           </p>
         </div>
       </div>
-      <div className="relative hidden w-1/2 md:block">
-        <Image
-          src="/images/login.jpg"
-          alt="Mascota reunida con su familia"
-          fill
-          priority
-          sizes="50vw"
-          className="object-cover"
-        />
-        <div className="bg-gradient-to from-background/60 absolute inset-0 via-transparent to-transparent" />
-      </div>
+      <AuthAside />
     </div>
   );
 };
