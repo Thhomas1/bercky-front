@@ -9,6 +9,7 @@ import { Status } from "@/types/enums";
 import { useGetReports } from "@/hooks/useGetReports";
 import { Shelters } from "@/components/Shelters";
 import FAQ from "@/components/FAQ";
+import InstallNudge from "@/components/InstallNudge";
 
 const filters = [
   { value: "todos", label: "Todos" },
@@ -43,6 +44,7 @@ export default function Home() {
 
   return (
     <div className="pb-4">
+      <InstallNudge />
       <Titles />
 
       {(searching > 0 || newToday > 0) && (

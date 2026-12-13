@@ -40,6 +40,14 @@ export default function RootLayout({
         geistMono.variable,
       )}
     >
+      <head>
+        {/* Chrome fires this once, before React loads: stash it for InstallNudge */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installPrompt=e})`,
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col">
         <Providers>{children}</Providers>
         <Toaster richColors position="top-right" />
