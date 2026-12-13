@@ -19,7 +19,7 @@ export const Bottombar = () => {
   });
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center pb-6">
+    <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center pb-6 lg:hidden">
       {isLoggedIn ? (
         <nav className="flex items-center gap-2 rounded-full border border-white/20 bg-white/40 px-6 py-3 shadow-lg shadow-black/10 backdrop-blur-xl dark:border-white/10 dark:bg-black/40">
           <Link
