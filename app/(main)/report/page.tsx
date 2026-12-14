@@ -1,27 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { ReportCard } from "@/components/ReportCard";
-import { useGetReports } from "@/hooks/useGetReports";
-import { Report } from "@/types/report";
+import { useGetReportsPage } from "@/hooks/useGetReportsPage";
 import { Status } from "@/types/enums";
 import { filters } from "@/lib/utils";
 
-const statusOf = (report: Report) =>
-  report.status ?? (report.istransit ? Status.Transito : Status.Perdido);
-
 export const ReportPage = () => {
-  const { data: reports, isLoading, isError } = useGetReports();
   const [filter, setFilter] = useState<Status | null>(null);
+  const {
+    data,
+    isLoading,
+    isError,
+    hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
+  } = useGetReportsPage(filter);
+  const visibleReports = data?.pages.flat() ?? [];
 
-  const sorted: Report[] = [...(reports ?? [])].sort(
-    (a, b) => new Date(b.createdat).getTime() - new Date(a.createdat).getTime(),
-  );
-  const visibleReports = filter
-    ? sorted.filter((report) => statusOf(report) === filter)
-    : sorted;
+  // invisible marker after the grid: when it scrolls into view, load the next page
+  const sentinel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el || !hasNextPage) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isFetchingNextPage) fetchNextPage();
+      },
+      { rootMargin: "400px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 pt-6 pb-32 sm:px-8 sm:pt-12">
@@ -73,6 +85,13 @@ export const ReportPage = () => {
           <ReportCard key={report.id} report={report} />
         ))}
       </div>
+
+      <div ref={sentinel} aria-hidden />
+      {isFetchingNextPage && (
+        <p className="text-muted-foreground py-4 text-center">
+          Cargando más reportes...
+        </p>
+      )}
 
       <Link
         href="/report/create"
