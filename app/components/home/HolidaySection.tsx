@@ -101,6 +101,9 @@ const save = (done: string[]) => {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 };
 
+// server (Node) and browser trig differ in the last digit -> hydration mismatch
+const round = (n: number) => Math.round(n * 100) / 100;
+
 const Burst = ({
   cx,
   cy,
@@ -124,8 +127,8 @@ const Burst = ({
         return (
           <circle
             key={i}
-            cx={cx + Math.cos(angle) * ((r * step) / 5)}
-            cy={cy + Math.sin(angle) * ((r * step) / 5) + step * step * 0.25}
+            cx={round(cx + Math.cos(angle) * ((r * step) / 5))}
+            cy={round(cy + Math.sin(angle) * ((r * step) / 5) + step * step * 0.25)}
             r={0.6 + step * 0.32}
             opacity={0.25 + step * 0.15}
           />
