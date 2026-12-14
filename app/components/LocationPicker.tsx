@@ -1,10 +1,12 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
+import { useEffect } from "react";
 import {
   MapContainer,
   TileLayer,
   CircleMarker,
+  useMap,
   useMapEvents,
 } from "react-leaflet";
 import type { ReportLocation } from "@/types/report";
@@ -24,6 +26,15 @@ const ClickHandler = ({ onChange }: Pick<LocationPickerProps, "onChange">) => {
   return null;
 };
 
+const FollowValue = ({ value }: { value: ReportLocation | null }) => {
+  const map = useMap();
+  useEffect(() => {
+    if (value && !map.getBounds().contains([value.lat, value.lng]))
+      map.setView([value.lat, value.lng], Math.max(map.getZoom(), 16));
+  }, [map, value]);
+  return null;
+};
+
 export default function LocationPicker({
   value,
   onChange,
@@ -40,6 +51,7 @@ export default function LocationPicker({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <ClickHandler onChange={onChange} />
+        <FollowValue value={value} />
         {value && <CircleMarker center={[value.lat, value.lng]} radius={10} />}
       </MapContainer>
     </div>

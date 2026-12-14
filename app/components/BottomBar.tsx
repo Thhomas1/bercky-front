@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Home, FileText, User } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supa";
 
 export const Bottombar = () => {
+  const pathname = usePathname();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
@@ -17,6 +19,8 @@ export const Bottombar = () => {
     };
     checkUser();
   });
+
+  if (pathname.startsWith("/report/create")) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center pb-6 lg:hidden">

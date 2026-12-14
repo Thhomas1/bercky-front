@@ -1,13 +1,7 @@
 "use client";
 
-import ReportForm from "@/components/ReportForm";
+import PublishFlow from "@/components/publish/PublishFlow";
 
-export const Report = () => {
-  return (
-    <div className="bg-background min-h-screen pt-10">
-      <ReportForm />
-    </div>
-  );
-};
+export const Report = () => <PublishFlow />;
 
 export default Report;
