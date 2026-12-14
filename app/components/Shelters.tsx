@@ -20,7 +20,10 @@ const shelters = [
 
 export const Shelters = () => {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-8 sm:px-8 sm:pb-16">
+    <section
+      id="refugios"
+      className="mx-auto max-w-6xl scroll-mt-8 px-5 pb-8 sm:px-8 sm:pb-16"
+    >
       <div className="bg-brand flex flex-wrap items-center gap-6 rounded-3xl p-5 text-white sm:gap-8 sm:rounded-[28px] sm:p-10">
         <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-3">
           <h2 className="font-display text-[25px] font-extrabold tracking-[-0.015em] sm:text-[34px]">

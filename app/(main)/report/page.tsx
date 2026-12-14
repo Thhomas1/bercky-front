@@ -97,7 +97,7 @@ export const ReportPage = () => {
         href="/report/create"
         aria-label="Publicar un aviso"
         title="Publicar un aviso"
-        className="bg-brand fixed right-4 bottom-28 z-40 flex size-14 items-center justify-center rounded-full text-white shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 sm:right-8"
+        className="bg-brand fixed right-4 bottom-28 z-40 flex size-14 items-center justify-center rounded-full text-white shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95 sm:right-8 lg:hidden"
       >
         <Plus className="size-7" strokeWidth={2.5} />
       </Link>

@@ -40,7 +40,7 @@ export const Navbar = () => {
   };
 
   return (
-    <header className="border-border bg-background/80 sticky top-0 z-40 border-b backdrop-blur-md">
+    <header className="border-border bg-background/80 sticky top-0 z-40 border-b backdrop-blur-md lg:hidden">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8 sm:py-4">
         <div className="flex items-center gap-2.5 sm:gap-3.5">
           <Link
