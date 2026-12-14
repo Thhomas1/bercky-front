@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Eye, House, Pencil } from "lucide-react";
+import { Eye, House, Pencil, Printer } from "lucide-react";
 import { Status } from "@/types/enums";
 import { ShareButton } from "./ShareButton";
 import { SightingSheet } from "./SightingSheet";
@@ -64,6 +64,13 @@ export const ReportActions = ({
           <Pencil className="size-4" />
           Editar el reporte
         </Link>
+        <Link
+          href={`/cartel/${reportId}`}
+          className="bg-brand-soft text-brand flex h-12 items-center justify-center gap-2 rounded-[14px] text-[15px] font-semibold"
+        >
+          <Printer className="size-4" />
+          Imprimir cartel con QR
+        </Link>
         <p className="text-muted-foreground text-[13px] leading-snug">
           Compartilo en los grupos del barrio: es lo que más ayuda.
         </p>
@@ -95,6 +102,15 @@ export const ReportActions = ({
         </button>
       )}
       <ShareButton text={shareText} url={shareUrl} />
+      {isLost && (
+        <Link
+          href={`/cartel/${reportId}`}
+          className="text-brand flex items-center justify-center gap-2 py-1.5 text-[15px] font-semibold"
+        >
+          <Printer className="size-4" />
+          Imprimí el cartel y pegalo en el barrio
+        </Link>
+      )}
       {!isLost && (
         <p className="text-muted-foreground text-[13px] leading-snug">
           Para confirmar, {finderName} te puede pedir una foto o un detalle que

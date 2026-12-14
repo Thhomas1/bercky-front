@@ -1,7 +1,7 @@
 import { Status } from "@/types/enums";
 import type { Animal } from "@/types/animal";
 import type { Comment } from "@/types/comment";
-import type { ReportDetail } from "@/types/report";
+import type { Report, ReportDetail } from "@/types/report";
 
 export const timeAgo = (date: string) => {
   const minutes = Math.floor((Date.now() - new Date(date).getTime()) / 60000);
@@ -82,3 +82,23 @@ export const reportUrl = (id: number) =>
   typeof window === "undefined"
     ? `/report/${id}`
     : `${window.location.origin}/report/${id}`;
+
+export const listStatus = (report: Report): Status =>
+  report.status ?? (report.istransit ? Status.Transito : Status.Perdido);
+
+export const listName = (report: Report) =>
+  (isKnown(report.animal_name) && report.animal_name) ||
+  (report.animal_type
+    ? `${capitalize(report.animal_type)} sin nombre`
+    : `Mascota #${report.animal_id}`);
+
+export const hasPhoto = (photo?: string | null): photo is string =>
+  !!photo && photo.startsWith("http");
+
+export const hasLocation = (
+  report: Report,
+): report is Report & { lat: number; lng: number } =>
+  typeof report.lat === "number" && typeof report.lng === "number";
+
+export const isWithinDays = (date: string, days: number) =>
+  Date.now() - new Date(date).getTime() <= days * 86400000;

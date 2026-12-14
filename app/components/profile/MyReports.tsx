@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { PawPrint, Pencil } from "lucide-react";
+import { PawPrint, Pencil, Printer } from "lucide-react";
 import type { Report } from "@/types/report";
 import { Status } from "@/types/enums";
 import { statusNames, statusStyles } from "@/types/animal";
@@ -98,6 +98,13 @@ export const MyReports = ({ reports, isLoading }: MyReportsProps) => (
               >
                 <Pencil className="size-4" />
                 Editar
+              </Link>
+              <Link
+                href={`/cartel/${report.id}`}
+                className="bg-brand-soft text-brand flex h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold"
+              >
+                <Printer className="size-4" />
+                Cartel
               </Link>
             </div>
           </article>

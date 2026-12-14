@@ -10,6 +10,10 @@ import { useGetReports } from "@/hooks/useGetReports";
 import { Shelters } from "@/components/Shelters";
 import FAQ from "@/components/FAQ";
 import InstallNudge from "@/components/InstallNudge";
+import SeasonBanner from "@/components/home/SeasonBanner";
+import NeighborhoodSection from "@/components/home/NeighborhoodSection";
+import HolidaySection from "@/components/home/HolidaySection";
+import PosterPromo from "@/components/home/PosterPromo";
 
 const filters = [
   { value: "todos", label: "Todos" },
@@ -44,6 +48,7 @@ export default function Home() {
 
   return (
     <div className="pb-4">
+      <SeasonBanner />
       <InstallNudge />
       <Titles />
 
@@ -76,6 +81,8 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      <NeighborhoodSection reports={all} />
 
       <section className="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-7 pb-10 sm:gap-5 sm:px-8 sm:pt-12 sm:pb-14">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -137,6 +144,8 @@ export default function Home() {
         </Link>
       </section>
 
+      <HolidaySection />
+      <PosterPromo />
       <Shelters />
       <FAQ />
     </div>

@@ -15,6 +15,8 @@ export interface Report {
   status?: Status | null;
   animal_name?: string | null;
   animal_type?: string | null;
+  lat?: number | null;
+  lng?: number | null;
 }
 
 export interface ReportLocation {
