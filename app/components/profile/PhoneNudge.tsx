@@ -8,8 +8,8 @@ export const PhoneNudge = ({ onAdd }: { onAdd: () => void }) => (
         Sumá tu teléfono
       </span>
       <p className="text-muted-foreground text-sm leading-snug">
-        Así te pueden avisar si ven a tu mascota. Solo lo ven vecinos con cuenta
-        que te contactan por un reporte.
+        Va a aparecer en tus reportes para que te puedan avisar si ven a tu
+        mascota.
       </p>
       <button
         type="button"

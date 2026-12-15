@@ -99,7 +99,6 @@ export const EditProfileSheet = ({
             placeholder="Ej: 1123456789"
             className={inputClass}
             {...register("phonenumber", {
-              required: "Sumá un teléfono para que puedan contactarte.",
               pattern: {
                 value: /^\+?[0-9]{8,13}$/,
                 message:

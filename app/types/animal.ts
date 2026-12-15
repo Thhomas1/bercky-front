@@ -24,5 +24,5 @@ export const statusNames: Record<Status, string> = {
 export const statusLabels: Record<Status, string> = {
   [Status.Perdido]: "Perdí mi mascota",
   [Status.Transito]: "La tengo en tránsito",
-  [Status.Encontrado]: "Encontré una mascota",
+  [Status.Encontrado]: "Encontré a mi mascota",
 };

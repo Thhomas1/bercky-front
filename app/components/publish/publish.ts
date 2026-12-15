@@ -53,11 +53,11 @@ export const statusOptions = [
     title: "Encontré una y la tengo en casa",
     text: "La cuido hasta que aparezca su familia",
   },
-  {
-    value: Status.Encontrado,
-    title: "Vi una suelta en la calle",
-    text: "No la pude agarrar, pero sé dónde está",
-  },
+  // {
+  //   value: Status.Encontrado,
+  //   title: "Lo encontre",
+  //   text: "Se donde está",
+  // },
 ] as const;
 
 export const placeTitles: Record<Status, string> = {

@@ -7,6 +7,7 @@ export interface User {
   id: number;
   name: string;
   email: string;
+  phonenumber?: string | null;
   role?: Role;
   created_at: Date;
 }

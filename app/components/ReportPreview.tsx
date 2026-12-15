@@ -1,5 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { MessageCircle, Phone } from "lucide-react";
+import { PhoneNudge } from "./profile/PhoneNudge";
 import type { Comment } from "@/types/comment";
 import type { ReportDetail } from "@/types/report";
 import { Status } from "@/types/enums";
@@ -33,6 +36,12 @@ const byDateDesc = (a: Comment, b: Comment) =>
   new Date(b.seen_at ?? b.createdat).getTime() -
   new Date(a.seen_at ?? a.createdat).getTime();
 
+// shortcut: assumes Argentine mobile numbers saved without the 15; upgrade if numbers come in other formats
+const whatsappNumber = (phone: string) => {
+  const digits = phone.replace(/\D/g, "");
+  return digits.startsWith("54") ? digits : `549${digits}`;
+};
+
 const byDateAsc = (a: Comment, b: Comment) =>
   new Date(a.createdat).getTime() - new Date(b.createdat).getTime();
 
@@ -41,6 +50,7 @@ export const ReportPreview = ({ id: reportId }: { id: number }) => {
   const { data: commentsData, isLoading: isLoadingComments } =
     useGetCommentsByReport(reportId);
   const { data: currentUser } = useGetProfile();
+  const router = useRouter();
 
   if (isLoading)
     return (
@@ -57,6 +67,8 @@ export const ReportPreview = ({ id: reportId }: { id: number }) => {
   const plainComments = comments.filter((c) => !isSighting(c)).sort(byDateAsc);
   const origin = joinPlace(report.spotted, report.zonereport);
   const author = report.user?.name;
+  const isOwner = !!currentUser && currentUser.id === report.user?.id;
+  const phone = report.user?.phonenumber?.trim();
   const description = describeAnimal(report.animal);
   const shareText = `${headline(status, report.animal)}${description ? ` (${description})` : ""} en ${report.zonereport || "Bernal"}.`;
 
@@ -86,13 +98,41 @@ export const ReportPreview = ({ id: reportId }: { id: number }) => {
         <ReportActions
           reportId={report.id}
           status={status}
-          isOwner={!!currentUser && currentUser.id === report.user?.id}
+          isOwner={isOwner}
           isLoggedIn={!!currentUser}
           animalLabel={label}
           finderName={author || "quien lo publicó"}
           shareText={shareText}
           shareUrl={reportUrl(report.id)}
         />
+        {isOwner && !currentUser.phonenumber?.trim() && (
+          <PhoneNudge onAdd={() => router.push("/profile")} />
+        )}
+        {!isOwner && phone && (
+          <section className="flex flex-col gap-2.5">
+            <span className="text-foreground text-sm font-bold">
+              Contactá a {author || "quien lo publicó"}
+            </span>
+            <div className="flex gap-2">
+              <a
+                href={`tel:${phone}`}
+                className="border-input text-brand hover:bg-brand-soft flex h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] border-[1.5px] text-[15px] font-semibold transition-colors"
+              >
+                <Phone className="size-[18px]" strokeWidth={2} />
+                Llamar
+              </a>
+              <a
+                href={`https://wa.me/${whatsappNumber(phone)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-input text-brand hover:bg-brand-soft flex h-[46px] flex-1 items-center justify-center gap-2 rounded-[14px] border-[1.5px] text-[15px] font-semibold transition-colors"
+              >
+                <MessageCircle className="size-[18px]" strokeWidth={2} />
+                WhatsApp
+              </a>
+            </div>
+          </section>
+        )}
       </aside>
 
       <div className="flex flex-col gap-7 px-5 pt-7 sm:gap-9 sm:px-0 sm:pt-10 lg:col-start-1 lg:row-start-2 lg:gap-11 lg:pt-11">

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { toast } from "sonner";
@@ -142,12 +143,21 @@ const CommentRow = ({
 
   return (
     <div className="flex gap-2.5">
-      <span className="bg-brand-soft text-brand flex size-[34px] shrink-0 items-center justify-center rounded-full text-sm font-bold">
+      <Link
+        href={`/user/${comment.user.id}`}
+        aria-label={`Ver perfil de ${comment.user.name}`}
+        className="bg-brand-soft text-brand flex size-[34px] shrink-0 items-center justify-center rounded-full text-sm font-bold"
+      >
         {comment.user.name.charAt(0).toUpperCase()}
-      </span>
+      </Link>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <div className="flex items-baseline gap-2 text-sm">
-          <span className="text-foreground font-bold">{comment.user.name}</span>
+          <Link
+            href={`/user/${comment.user.id}`}
+            className="text-foreground font-bold hover:underline"
+          >
+            {comment.user.name}
+          </Link>
           <span className="text-muted-foreground">
             {timeAgo(comment.createdat)}
           </span>

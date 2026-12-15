@@ -15,7 +15,7 @@ export const PosterPromo = () => (
         </span>
         <span className="bg-photo h-14 w-full rounded-md sm:h-24" />
         <span className="font-display text-foreground text-xs font-extrabold sm:text-lg">
-          Toto
+          Jason
         </span>
         <QrCode
           className="text-foreground size-11 sm:size-20"
