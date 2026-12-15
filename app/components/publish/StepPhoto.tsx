@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Camera, Check, RefreshCw, Trash2 } from "lucide-react";
+import { Camera, Check, Crop, RefreshCw, Trash2 } from "lucide-react";
 import { ACCEPTED_IMAGE_TYPES } from "@/lib/utils";
 import { StepIntro } from "./StepIntro";
+import { PhotoCropper } from "./PhotoCropper";
 
 const tips = [
   "De cuerpo entero y con la cara visible",
@@ -27,6 +28,30 @@ export const StepPhoto = ({
 }: StepPhotoProps) => {
   const input = useRef<HTMLInputElement>(null);
   const open = () => input.current?.click();
+  const [editing, setEditing] = useState<{ src: string; name: string } | null>(
+    null,
+  );
+  const [original, setOriginal] = useState<{
+    src: string;
+    name: string;
+  } | null>(null);
+
+  useEffect(
+    () => () => {
+      if (original) URL.revokeObjectURL(original.src);
+    },
+    [original],
+  );
+
+  const choose = (file: File | null) => {
+    if (!file || !ACCEPTED_IMAGE_TYPES.split(",").includes(file.type)) {
+      onPick(file);
+      return;
+    }
+    const next = { src: URL.createObjectURL(file), name: file.name };
+    setOriginal(next);
+    setEditing(next);
+  };
 
   return (
     <>
@@ -41,13 +66,23 @@ export const StepPhoto = ({
         className="sr-only"
         aria-label="Elegir foto"
         onChange={(e) => {
-          onPick(e.target.files?.[0] ?? null);
+          choose(e.target.files?.[0] ?? null);
           e.target.value = "";
         }}
       />
-      {preview ? (
+      {editing ? (
+        <PhotoCropper
+          src={editing.src}
+          name={editing.name}
+          onDone={(file) => {
+            setEditing(null);
+            onPick(file);
+          }}
+          onCancel={() => setEditing(null)}
+        />
+      ) : preview ? (
         <div className="flex flex-col gap-3">
-          <div className="bg-photo relative aspect-[4/3] w-full overflow-hidden rounded-[22px]">
+          <div className="bg-photo relative aspect-square w-full overflow-hidden rounded-[22px]">
             <Image
               src={preview}
               alt="Foto elegida"
@@ -59,15 +94,28 @@ export const StepPhoto = ({
           <div className="flex gap-2">
             <button
               type="button"
+              onClick={() =>
+                setEditing(original ?? { src: preview, name: "foto.jpg" })
+              }
+              className="bg-brand-soft text-brand flex h-11 flex-1 items-center justify-center gap-2 rounded-xl text-[15px] font-semibold"
+            >
+              <Crop className="size-4" />
+              Ajustar
+            </button>
+            <button
+              type="button"
               onClick={open}
               className="bg-brand-soft text-brand flex h-11 flex-1 items-center justify-center gap-2 rounded-xl text-[15px] font-semibold"
             >
               <RefreshCw className="size-4" />
-              Cambiar foto
+              Cambiar
             </button>
             <button
               type="button"
-              onClick={() => onPick(null)}
+              onClick={() => {
+                setOriginal(null);
+                onPick(null);
+              }}
               className="text-lost flex h-11 items-center justify-center gap-2 rounded-xl px-4 text-[15px] font-semibold"
             >
               <Trash2 className="size-4" />
@@ -104,7 +152,7 @@ export const StepPhoto = ({
           </li>
         ))}
       </ul>
-      {!preview && (
+      {!preview && !editing && (
         <button
           type="button"
           onClick={onSkip}

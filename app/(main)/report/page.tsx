@@ -120,7 +120,7 @@ export const ReportPage = () => {
         </svg>
         <svg
           viewBox="0 0 100 64"
-          className="absolute right-4 bottom-6 -z-10 w-[84px] sm:hidden"
+          className="absolute right-3 bottom-1.5 -z-10 w-[64px] sm:hidden"
           aria-hidden="true"
         >
           <BandPet kind="dog" color="#DC2626" x={2} y={2} s={2.3} />

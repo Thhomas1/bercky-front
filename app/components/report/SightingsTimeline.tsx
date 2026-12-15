@@ -27,9 +27,6 @@ export const SightingsTimeline = ({
   return (
     <section className="flex flex-col gap-3.5">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-display text-foreground text-[22px] font-extrabold tracking-[-0.01em] sm:text-[26px] lg:text-[30px]">
-          Avistamientos
-        </h2>
         {neighbours > 0 && (
           <span className="text-muted-foreground text-sm tabular-nums">
             {neighbours === 1
@@ -38,13 +35,11 @@ export const SightingsTimeline = ({
           </span>
         )}
       </div>
-
-      {sightings.length === 0 && (
+      {/* {sightings.length === 0 && (
         <p className="text-muted-foreground text-[15px] leading-relaxed">
-          Todavía nadie avisó que lo vio. Compartir el reporte ayuda a que
-          llegue a más vecinos.
+          Compartir el reporte ayuda a que llegue a más vecinos.
         </p>
-      )}
+      )} */}
 
       <ol className="flex flex-col">
         {sightings.map((sighting, index) => (

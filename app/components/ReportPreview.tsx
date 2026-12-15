@@ -149,19 +149,6 @@ export const ReportPreview = ({ id: reportId }: { id: number }) => {
           </section>
         )}
 
-        <MatchSection
-          target={{
-            id: report.id,
-            status,
-            type: report.animal?.type,
-            createdat: report.createdat,
-            location: report.location,
-          }}
-          targetName={label}
-          targetPlace={origin || report.zonereport || "Bernal"}
-          currentUserName={currentUser?.name}
-        />
-
         {(status === Status.Perdido || sightings.length > 0) && (
           <SightingsTimeline
             sightings={sightings}
@@ -179,6 +166,19 @@ export const ReportPreview = ({ id: reportId }: { id: number }) => {
           isLoading={isLoadingComments}
         />
       </div>
+      {/* agregar un padding */}
+      <MatchSection
+        target={{
+          id: report.id,
+          status,
+          type: report.animal?.type,
+          createdat: report.createdat,
+          location: report.location,
+        }}
+        targetName={label}
+        targetPlace={origin || report.zonereport || "Bernal"}
+        currentUserName={currentUser?.name}
+      />
     </div>
   );
 };

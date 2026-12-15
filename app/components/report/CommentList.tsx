@@ -64,7 +64,9 @@ export const CommentList = ({
       <h2 className="font-display text-foreground text-[22px] font-extrabold tracking-[-0.01em] sm:text-[26px] lg:text-[30px]">
         Comentarios
       </h2>
-
+      <p className="text-muted-foreground text-[15px] leading-relaxed">
+        Compartir el reporte ayuda a que llegue a más vecinos.
+      </p>
       {isLoading ? (
         <p className="text-muted-foreground text-sm">Cargando...</p>
       ) : comments.length > 0 ? (
