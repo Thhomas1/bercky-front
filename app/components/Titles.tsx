@@ -14,11 +14,11 @@ export const Titles = () => {
     >
       <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-3.5 sm:gap-4">
         <h1 className="font-display text-foreground text-4xl leading-[1.05] font-extrabold tracking-[-0.025em] text-balance sm:text-6xl">
-          Animales que buscan volver a casa en Bernal
+          Animales que buscan volver a casa
         </h1>
         <p className="text-muted-foreground max-w-xl text-base leading-relaxed sm:text-lg">
-          Si perdiste a tu mascota o viste una suelta, avisale al barrio en un
-          minuto.
+          Si perdiste a tu mascota o viste una suelta, avisale a los vecinos en
+          un minuto.
         </p>
       </div>
 

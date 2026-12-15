@@ -2,6 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, HeartHandshake } from "lucide-react";
+
+const JOIN_MAIL =
+  "mailto:thomasromero0921@gmail.com?subject=" +
+  encodeURIComponent("Quiero sumar mi refugio a Bercky");
+
+const ways = ["Donaciones", "Alimento", "Hogar de tránsito"];
 
 const shelters = [
   {
@@ -30,9 +37,18 @@ export const Shelters = () => {
             Refugios de Bernal
           </h2>
           <p className="max-w-md text-[15px] leading-relaxed text-white/80 sm:text-[17px]">
-            Rescatan, curan y buscan hogar. Podés ayudar con donaciones,
-            alimento o siendo hogar de tránsito.
+            Rescatan, curan y buscan hogar. Podés ayudar con:
           </p>
+          <ul className="flex flex-wrap gap-2">
+            {ways.map((way) => (
+              <li
+                key={way}
+                className="rounded-full bg-white/12 px-3 py-1.5 text-[13px] font-semibold sm:text-sm"
+              >
+                {way}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="grid min-w-0 flex-[1_1_340px] grid-cols-2 gap-3 sm:gap-3.5">
           {shelters.map((shelter) => (
@@ -55,11 +71,29 @@ export const Shelters = () => {
               <span className="font-display text-base leading-tight font-bold sm:text-lg">
                 {shelter.name}
               </span>
-              <span className="text-muted-foreground text-[13px] sm:text-sm">
+              <span className="text-brand mt-auto flex items-center gap-1 text-[13px] font-semibold sm:text-sm">
                 Ver en Instagram
+                <ArrowUpRight className="size-3.5" strokeWidth={2.4} />
               </span>
             </Link>
           ))}
+          <a
+            href={JOIN_MAIL}
+            className="col-span-2 flex items-center gap-3 rounded-[18px] border-[1.5px] border-dashed border-white/50 p-3.5 transition-colors hover:border-white hover:bg-white/8 sm:p-4"
+          >
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/15">
+              <HeartHandshake className="size-5" strokeWidth={2} />
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="font-display text-base leading-tight font-bold sm:text-lg">
+                ¿Tenés un refugio o rescatás en Bernal?
+              </span>
+              <span className="text-[13px] text-white/75 sm:text-sm">
+                Escribinos y te sumamos acá.
+              </span>
+            </span>
+            <ArrowUpRight className="size-5 shrink-0" strokeWidth={2.2} />
+          </a>
         </div>
       </div>
     </section>

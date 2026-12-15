@@ -18,7 +18,7 @@ const phases = [
       },
       {
         title: "Foto nueva, de cara y de cuerpo entero",
-        text: "Si se escapa, la vas a necesitar al toque para el aviso.",
+        text: "Si se escapa, la vas a necesitar para el aviso.",
       },
       {
         title: "Chip y datos al día",
@@ -295,7 +295,7 @@ export const HolidaySection = () => {
             </h2>
             <p className="max-w-md text-[15px] leading-relaxed text-[#C5D0EC] sm:text-[17px]">
               Con la pirotecnia, muchas mascotas se asustan y escapan.
-              Prepararlo hoy lleva diez minutos.
+              Prepararlo hoy te lleva menos de cinco minutos.
             </p>
             {(toChristmas >= 0 || toNewYear >= 0) && (
               <div className="grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">

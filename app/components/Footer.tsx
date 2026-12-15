@@ -21,9 +21,7 @@ export default function Footer() {
               Contacto
             </a>
           </nav>
-          <p className="text-white/80">
-            Hecho en Bernal, gratis y entre vecinos.
-          </p>
+          <p className="text-white/80">Hecho por y para Bernalenses.</p>
         </div>
         <span
           aria-hidden="true"

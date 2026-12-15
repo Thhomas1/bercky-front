@@ -79,7 +79,7 @@ export const NeighborhoodSection = ({ reports }: { reports: Report[] }) => {
           </h2>
           <p className="text-muted-foreground text-[15px] sm:text-[17px]">
             {week.length
-              ? "Dónde se perdieron y aparecieron mascotas en los últimos 7 días."
+              ? "Dónde se perdieron en los últimos 7 días."
               : "Esta semana no hubo avisos nuevos. Estos son los últimos."}
           </p>
         </div>

@@ -27,9 +27,8 @@ export const PosterPromo = () => (
           Imprimí el cartel de tu aviso
         </h2>
         <p className="text-muted-foreground max-w-xl text-[15px] leading-relaxed sm:text-[17px]">
-          Se arma solo con la foto y los datos de tu aviso, más un QR que lleva
-          directo a él. Pegalo en la veterinaria, la panadería o la parada del
-          colectivo.
+          Se arma solo con la foto y los datos de tu aviso. Pegalo en la
+          veterinaria, la panadería o la parada del colectivo.
         </p>
         <ol className="text-muted-foreground flex flex-wrap gap-x-6 gap-y-2 text-sm sm:text-[15px]">
           {steps.map((step, i) => (
