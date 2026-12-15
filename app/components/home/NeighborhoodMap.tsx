@@ -3,7 +3,13 @@
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect, useMemo } from "react";
-import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
+import {
+  CircleMarker,
+  MapContainer,
+  Marker,
+  TileLayer,
+  useMap,
+} from "react-leaflet";
 import type { Report } from "@/types/report";
 import { Status } from "@/types/enums";
 import { listName, listStatus } from "@/lib/report";
@@ -59,11 +65,25 @@ const FollowSelection = ({ point }: { point?: Point }) => {
   return null;
 };
 
+const FlyTo = ({ to }: { to?: [number, number] }) => {
+  const map = useMap();
+
+  useEffect(() => {
+    if (to) map.flyTo(to, 16, { duration: 0.8 });
+  }, [map, to]);
+
+  return null;
+};
+
 interface NeighborhoodMapProps {
   points: Point[];
   selectedId?: number;
   onSelect: (id: number) => void;
   lockOnTouch?: boolean;
+  wheelZoom?: boolean;
+  controls?: boolean;
+  me?: [number, number];
+  className?: string;
 }
 
 export default function NeighborhoodMap({
@@ -71,6 +91,10 @@ export default function NeighborhoodMap({
   selectedId,
   onSelect,
   lockOnTouch = false,
+  wheelZoom = false,
+  controls = true,
+  me,
+  className = "",
 }: NeighborhoodMapProps) {
   const selected = points.find((p) => p.id === selectedId);
   const coarse = useMemo(
@@ -84,9 +108,10 @@ export default function NeighborhoodMap({
     <MapContainer
       center={BERNAL}
       zoom={15}
-      scrollWheelZoom={false}
+      scrollWheelZoom={wheelZoom}
+      zoomControl={controls}
       dragging={!(lockOnTouch && coarse)}
-      className="h-full w-full [&_.leaflet-tile-pane]:brightness-105 [&_.leaflet-tile-pane]:saturate-[.45]"
+      className={`h-full w-full [&_.leaflet-tile-pane]:brightness-105 [&_.leaflet-tile-pane]:saturate-[.45] ${className}`}
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -94,6 +119,19 @@ export default function NeighborhoodMap({
       />
       <FitToPoints points={points} />
       <FollowSelection point={selected} />
+      <FlyTo to={me} />
+      {me && (
+        <CircleMarker
+          center={me}
+          radius={8}
+          pathOptions={{
+            color: "#fff",
+            weight: 3,
+            fillColor: "#2563EB",
+            fillOpacity: 1,
+          }}
+        />
+      )}
       {points.map((p) => (
         <Marker
           key={p.id}

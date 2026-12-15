@@ -5,7 +5,7 @@ export const PosterPromo = () => (
   <section className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-5 pt-4 pb-10 sm:flex-row sm:gap-14 sm:px-8 sm:pb-16">
     <div className="flex min-w-0 flex-1 flex-col gap-3.5 sm:gap-4">
       <h2 className="font-display text-foreground text-[30px] leading-[1.02] font-black tracking-[-0.03em] sm:text-5xl">
-        Tu aviso, en un cartel con QR
+        Crea tu aviso en 2 minutos
       </h2>
       <p className="text-muted-foreground max-w-md text-[15px] leading-relaxed sm:text-[17px]">
         Se arma solo con la foto y los datos de tu aviso. Pegalo en la

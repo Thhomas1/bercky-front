@@ -46,7 +46,7 @@ export default function FAQ() {
     {
       question: "¿Cómo puedo colaborar con los refugios de Bernal?",
       answer:
-        "En la sección de refugios tenés sus redes. Podés ayudar con donaciones, alimento balanceado, mantas o siendo hogar de tránsito.",
+        "En la sección de refugios tenés sus redes. Ayudalos con donaciones, alimento balanceado, mantas o siendo hogar de tránsito.",
     },
   ];
 

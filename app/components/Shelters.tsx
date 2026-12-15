@@ -44,7 +44,7 @@ export const Shelters = () => {
             Refugios de Bernal
           </h2>
           <p className="max-w-md text-[15px] leading-relaxed text-white/80 sm:text-[17px]">
-            Rescatan, curan y buscan hogar. Podés ayudar con:
+            Rescatan, curan y buscan hogar. Ayudalos con:
           </p>
           <ul className="flex flex-wrap gap-2">
             {ways.map((way) => (
@@ -96,7 +96,7 @@ export const Shelters = () => {
                 ¿Tenés un refugio o rescatás en Bernal?
               </span>
               <span className="text-[13px] text-white/75 sm:text-sm">
-                Escribinos y te sumamos acá.
+                Escribinos y te sumamos acá
               </span>
             </span>
             <ArrowUpRight

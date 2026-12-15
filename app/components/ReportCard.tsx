@@ -10,7 +10,10 @@ import { statusNames } from "@/types/animal";
 import { isKnown, timeAgo } from "@/lib/report";
 import { pinColors } from "@/components/home/pins";
 
-const tint: Record<Status, { card: string; label: string; time: string }> = {
+export const tint: Record<
+  Status,
+  { card: string; label: string; time: string }
+> = {
   [Status.Perdido]: { card: "#FEF2F2", label: "#B42318", time: "#8B5A5A" },
   [Status.Transito]: { card: "#FEF9E7", label: "#8A6100", time: "#8A7440" },
   [Status.Encontrado]: { card: "#F0FDF4", label: "#146C34", time: "#4F7A5C" },
