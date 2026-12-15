@@ -16,6 +16,7 @@ import {
   listStatus,
   timeAgo,
 } from "@/lib/report";
+import { pinColors } from "./pins";
 
 const NeighborhoodMap = dynamic(() => import("./NeighborhoodMap"), {
   ssr: false,
@@ -23,9 +24,9 @@ const NeighborhoodMap = dynamic(() => import("./NeighborhoodMap"), {
 });
 
 const legend = [
-  { status: Status.Perdido, label: "Perdidos", dot: "bg-lost" },
-  { status: Status.Encontrado, label: "Encontrados", dot: "bg-found" },
-  { status: Status.Transito, label: "En tránsito", dot: "bg-transit" },
+  { status: Status.Perdido, label: "Perdidos" },
+  { status: Status.Encontrado, label: "Encontrados" },
+  { status: Status.Transito, label: "En tránsito" },
 ];
 
 const Thumb = ({ report, size }: { report: Report; size: string }) => (
@@ -137,7 +138,8 @@ export const NeighborhoodSection = ({ reports }: { reports: Report[] }) => {
                 </span>
                 <span className="text-muted-foreground flex items-center gap-1.5 text-[13px] sm:text-sm">
                   <span
-                    className={`size-2.5 shrink-0 rounded-full ${item.dot}`}
+                    className="size-2.5 shrink-0 rounded-full"
+                    style={{ background: pinColors[item.status] }}
                   />
                   {item.label}
                 </span>

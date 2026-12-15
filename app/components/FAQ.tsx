@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 
 interface FAQItem {
   question: string;
-  answer: string;
+  answer: ReactNode;
 }
 
 export default function FAQ() {
@@ -24,8 +25,18 @@ export default function FAQ() {
     },
     {
       question: "Encontré un perro en la calle, ¿qué hago?",
-      answer:
-        'Si es seguro, retenelo, sacale una foto y publicalo en "Encontré o vi uno" con la esquina donde lo viste, para que sus dueños lo reconozcan.',
+      answer: (
+        <>
+          Si es seguro, retenelo, sacale una foto y publicalo en{" "}
+          <Link
+            href="/report/create"
+            className="text-brand focus-visible:ring-brand rounded-sm font-semibold underline underline-offset-2 hover:no-underline focus-visible:ring-2 focus-visible:outline-none"
+          >
+            Encontré o vi uno
+          </Link>{" "}
+          con la esquina donde lo viste, para que sus dueños lo reconozcan.
+        </>
+      ),
     },
     {
       question: "¿Cómo puedo colaborar con los refugios de Bernal?",

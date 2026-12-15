@@ -2,13 +2,33 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { LogOut, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/lib/supa";
 
+const links = [
+  { href: "/", label: "Inicio" },
+  { href: "/mapa", label: "Mapa" },
+  { href: "/report", label: "Reportes" },
+  { href: "/report/create", label: "Publicar aviso" },
+];
+
+const isActive = (pathname: string, href: string) =>
+  href === "/"
+    ? pathname === "/"
+    : pathname === href ||
+      (pathname.startsWith(`${href}/`) &&
+        !links.some(
+          (l) =>
+            l.href !== href &&
+            pathname.startsWith(l.href) &&
+            l.href.length > href.length,
+        ));
+
 export const Navbar = () => {
   const router = useRouter();
+  const pathname = usePathname();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -40,7 +60,7 @@ export const Navbar = () => {
   };
 
   return (
-    <header className="border-border bg-background/80 sticky top-0 z-40 border-b backdrop-blur-md lg:hidden">
+    <header className="border-border bg-background/80 sticky top-0 z-40 border-b backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8 sm:py-4">
         <div className="flex items-center gap-2.5 sm:gap-3.5">
           <Link
@@ -54,17 +74,54 @@ export const Navbar = () => {
             Bernal
           </span>
         </div>
+        <nav
+          aria-label="Principal"
+          className="hidden items-center gap-1 lg:flex"
+        >
+          {links.map(({ href, label }) => {
+            const active = isActive(pathname, href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`rounded-xl px-3.5 py-2 text-[15px] font-semibold transition-colors ${
+                  active
+                    ? "bg-brand-soft text-brand"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
         {!isLoading && (
           <div className="flex items-center gap-4">
             {isLoggedIn ? (
-              <button
-                type="button"
-                onClick={handleLogout}
-                aria-label="Cerrar sesión"
-                className="text-muted-foreground hover:bg-lost-soft hover:text-destructive flex items-center justify-center rounded-full p-2 transition-colors"
-              >
-                <LogOut className="h-5 w-5" strokeWidth={1.75} />
-              </button>
+              <>
+                <Link
+                  href="/profile"
+                  className="text-muted-foreground hover:text-foreground hidden rounded-xl px-3 py-2 text-[15px] font-semibold transition-colors lg:block"
+                >
+                  Mi perfil
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="text-muted-foreground hover:bg-lost-soft hover:text-destructive hidden rounded-xl px-3 py-2 text-[15px] font-semibold transition-colors lg:block"
+                >
+                  Salir
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  aria-label="Cerrar sesión"
+                  className="text-muted-foreground hover:bg-lost-soft hover:text-destructive flex items-center justify-center rounded-full p-2 transition-colors lg:hidden"
+                >
+                  <LogOut className="h-5 w-5" strokeWidth={1.75} />
+                </button>
+              </>
             ) : (
               <div className="flex items-center gap-3">
                 <Link href="/auth/login">

@@ -1,13 +1,10 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { Check, Megaphone } from "lucide-react";
+import { Megaphone } from "lucide-react";
 import { ShareButton } from "@/components/report/ShareButton";
 import { daysUntil, isHolidaySeason } from "@/lib/season";
-
-const STORAGE_KEY = "fiestas-checklist";
-const CHANGE_EVENT = "fiestas-checklist-change";
 
 const phases = [
   {
@@ -71,36 +68,6 @@ const phases = [
 
 type PhaseId = (typeof phases)[number]["id"];
 
-const subscribe = (cb: () => void) => {
-  window.addEventListener("storage", cb);
-  window.addEventListener(CHANGE_EVENT, cb);
-  return () => {
-    window.removeEventListener("storage", cb);
-    window.removeEventListener(CHANGE_EVENT, cb);
-  };
-};
-const readRaw = () => {
-  try {
-    return localStorage.getItem(STORAGE_KEY) ?? "";
-  } catch {
-    return "";
-  }
-};
-const parse = (raw: string): string[] => {
-  try {
-    const value = JSON.parse(raw);
-    return Array.isArray(value) ? value : [];
-  } catch {
-    return [];
-  }
-};
-const save = (done: string[]) => {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(done));
-  } catch {}
-  window.dispatchEvent(new Event(CHANGE_EVENT));
-};
-
 // server (Node) and browser trig differ in the last digit -> hydration mismatch
 const round = (n: number) => Math.round(n * 100) / 100;
 
@@ -128,7 +95,9 @@ const Burst = ({
           <circle
             key={i}
             cx={round(cx + Math.cos(angle) * ((r * step) / 5))}
-            cy={round(cy + Math.sin(angle) * ((r * step) / 5) + step * step * 0.25)}
+            cy={round(
+              cy + Math.sin(angle) * ((r * step) / 5) + step * step * 0.25,
+            )}
             r={0.6 + step * 0.32}
             opacity={0.25 + step * 0.15}
           />
@@ -300,19 +269,12 @@ const Countdown = ({ days, label }: { days: number; label: string }) => (
 
 export const HolidaySection = () => {
   const [phaseId, setPhaseId] = useState<PhaseId>("antes");
-  const raw = useSyncExternalStore(subscribe, readRaw, () => "");
-  const done = parse(raw);
 
   if (!isHolidaySeason()) return null;
 
   const phase = phases.find((p) => p.id === phaseId) ?? phases[0];
-  const keys = phase.items.map((_, i) => `${phase.id}-${i}`);
-  const count = keys.filter((k) => done.includes(k)).length;
   const toChristmas = daysUntil(11, 24);
   const toNewYear = daysUntil(11, 31);
-
-  const toggle = (key: string) =>
-    save(done.includes(key) ? done.filter((k) => k !== key) : [...done, key]);
 
   return (
     <section
@@ -359,6 +321,8 @@ export const HolidaySection = () => {
                 key={p.id}
                 type="button"
                 role="tab"
+                id={`fiestas-tab-${p.id}`}
+                aria-controls="fiestas-panel"
                 aria-selected={p.id === phase.id}
                 onClick={() => setPhaseId(p.id)}
                 className={`h-10 rounded-[10px] text-sm font-bold transition-colors ${
@@ -372,70 +336,46 @@ export const HolidaySection = () => {
             ))}
           </div>
 
-          <div className="flex items-center justify-between text-[13px] text-[#C5D0EC] sm:text-sm">
-            <span>{phase.hint}</span>
-            <span className="font-bold text-[#FFCF85]">
-              {count} de {keys.length} listos
+          <div
+            id="fiestas-panel"
+            role="tabpanel"
+            aria-labelledby={`fiestas-tab-${phase.id}`}
+            className="flex flex-col gap-3"
+          >
+            <span className="text-[13px] font-bold text-[#FFCF85] sm:text-sm">
+              {phase.hint}
             </span>
-          </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-[#1A2C5E]">
-            <div
-              className="h-full rounded-full bg-[#FFB547] transition-[width] duration-300"
-              style={{ width: `${(count / keys.length) * 100}%` }}
-            />
-          </div>
-
-          <ul className="flex flex-col gap-2">
-            {phase.items.map((item, i) => {
-              const key = keys[i];
-              const checked = done.includes(key);
-              return (
-                <li key={key}>
-                  <label
-                    className={`flex cursor-pointer items-start gap-3 rounded-2xl p-3.5 transition-colors ${
-                      checked
-                        ? "bg-[#24396F]"
-                        : "bg-[#1A2C5E] hover:bg-[#203466]"
-                    }`}
+            <ol className="flex flex-col gap-2">
+              {phase.items.map((item, i) => (
+                <li
+                  key={item.title}
+                  className="flex items-start gap-3 rounded-2xl bg-[#1A2C5E] p-3.5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="font-display flex size-[26px] shrink-0 items-center justify-center rounded-full bg-[#FFB547]/15 text-sm font-extrabold text-[#FFCF85]"
                   >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => toggle(key)}
-                      className="peer sr-only"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className={`mt-0.5 flex size-[22px] shrink-0 items-center justify-center rounded-md border-2 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-white ${
-                        checked
-                          ? "border-[#FFB547] bg-[#FFB547] text-[#0F1B3D]"
-                          : "border-[#5E77B8]"
-                      }`}
-                    >
-                      {checked && (
-                        <Check className="size-3.5" strokeWidth={3.5} />
-                      )}
+                    {i + 1}
+                  </span>
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-[15px] leading-snug font-bold">
+                      {item.title}
                     </span>
-                    <span className="flex flex-col gap-0.5">
-                      <span className="text-[15px] leading-snug font-bold">
-                        {item.title}
-                      </span>
-                      <span className="text-[13px] leading-snug text-[#C5D0EC]">
-                        {item.text}
-                      </span>
+                    <span className="text-[13px] leading-snug text-[#C5D0EC]">
+                      {item.text}
                     </span>
-                  </label>
+                  </span>
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ol>
+          </div>
 
           <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:gap-2.5">
             <Link
               href="/report/create"
-              className="flex h-[50px] items-center justify-center gap-2 rounded-[14px] bg-white text-[15px] font-bold text-[#0F1B3D] transition-transform active:scale-[0.98] sm:flex-1 sm:text-base"
+              className="flex h-[50px] items-center justify-center gap-2 rounded-[14px] bg-white px-3 text-[15px] font-bold whitespace-nowrap text-[#0F1B3D] transition-transform active:scale-[0.98] sm:flex-1"
             >
-              <Megaphone className="size-[18px]" />
+              <Megaphone className="size-[18px] shrink-0" />
               Se escapó: publicar aviso
             </Link>
             <ShareButton
@@ -446,7 +386,7 @@ export const HolidaySection = () => {
                   : `${window.location.origin}/#fiestas`
               }
               label="Compartir consejos"
-              className="h-[50px] rounded-[14px] border-[1.5px] border-[#FFB547] bg-transparent text-[15px] font-bold text-[#FFCF85] hover:bg-[#FFB547]/10 sm:h-[50px] sm:flex-1 sm:text-base"
+              className="h-[50px] rounded-[14px] border-[1.5px] border-[#FFB547] bg-transparent text-[15px] font-bold text-[#FFCF85] hover:bg-[#FFB547]/10 sm:h-[50px] sm:flex-1"
             />
           </div>
         </div>
