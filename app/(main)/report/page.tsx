@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { ReportCard } from "@/components/ReportCard";
+import { PublishCard } from "@/components/report/PublishCard";
 import { useGetReportsPage } from "@/hooks/useGetReportsPage";
 import { Status } from "@/types/enums";
 import { filters } from "@/lib/utils";
@@ -36,7 +37,7 @@ export const ReportPage = () => {
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 pt-6 pb-32 sm:px-8 sm:pt-12">
+    <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 pt-6 pb-32 sm:px-8 sm:pt-12 lg:max-w-7xl">
       <div className="flex flex-col gap-1.5">
         <h1 className="font-display text-foreground text-[32px] leading-tight font-extrabold tracking-[-0.025em] sm:text-5xl">
           Reportes de Bernal
@@ -80,9 +81,10 @@ export const ReportPage = () => {
         </p>
       )}
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] sm:gap-4.5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] sm:gap-4.5 lg:grid-cols-[repeat(auto-fill,minmax(270px,1fr))] lg:gap-5.5">
+        {!isLoading && !isError && <PublishCard />}
         {visibleReports.map((report) => (
-          <ReportCard key={report.id} report={report} />
+          <ReportCard key={report.id} report={report} large />
         ))}
       </div>
 

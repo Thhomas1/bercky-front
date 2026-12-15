@@ -50,37 +50,7 @@ export default function Home() {
     <div className="pb-4">
       <SeasonBanner />
       <InstallNudge />
-      <Titles />
-
-      {(searching > 0 || newToday > 0) && (
-        <section className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="bg-muted flex flex-wrap items-center gap-x-7 gap-y-2 rounded-[18px] px-5 py-4">
-            <span className="text-muted-foreground basis-full text-sm font-semibold sm:basis-auto">
-              Hoy en Bernal
-            </span>
-            {searching > 0 && (
-              <span className="flex items-baseline gap-1.5">
-                <span className="font-display text-brand text-[28px] font-extrabold tabular-nums">
-                  {searching}
-                </span>
-                <span className="text-muted-foreground text-sm">
-                  buscando casa
-                </span>
-              </span>
-            )}
-            {newToday > 0 && (
-              <span className="flex items-baseline gap-1.5">
-                <span className="font-display text-brand text-[28px] font-extrabold tabular-nums">
-                  {newToday}
-                </span>
-                <span className="text-muted-foreground text-sm">
-                  {newToday === 1 ? "aviso nuevo" : "avisos nuevos"}
-                </span>
-              </span>
-            )}
-          </div>
-        </section>
-      )}
+      <Titles searching={searching} newToday={newToday} />
 
       <NeighborhoodSection reports={all} />
 

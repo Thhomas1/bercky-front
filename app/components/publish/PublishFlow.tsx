@@ -19,6 +19,7 @@ import {
 } from "./publish";
 import { StepNav, StepProgress } from "./StepProgress";
 import { StepStatus } from "./StepStatus";
+import { Status } from "@/types/enums";
 import { StepPhoto } from "./StepPhoto";
 import { StepPlace } from "./StepPlace";
 import { StepAnimal } from "./StepAnimal";
@@ -32,7 +33,14 @@ export const PublishFlow = () => {
   const router = useRouter();
   const createReport = useCreateReport();
   const [auth, setAuth] = useState<Auth>("loading");
-  const [values, setValues] = useState<PublishValues>(loadDraft);
+  const [values, setValues] = useState<PublishValues>(() => {
+    const draft = loadDraft();
+    if (typeof window === "undefined") return draft;
+    const preset = new URLSearchParams(window.location.search).get("estado");
+    return Object.values(Status).includes(preset as Status)
+      ? { ...draft, status: preset as Status }
+      : draft;
+  });
   const [photo, setPhoto] = useState<File | null>(null);
   const [step, setStep] = useState(0);
   const [maxStep, setMaxStep] = useState(0);

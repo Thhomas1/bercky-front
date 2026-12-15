@@ -16,7 +16,14 @@ const tint: Record<Status, { card: string; label: string; time: string }> = {
   [Status.Encontrado]: { card: "#F0FDF4", label: "#146C34", time: "#4F7A5C" },
 };
 
-export const ReportCard = ({ report }: { report: Report }) => {
+export const ReportCard = ({
+  report,
+  large = false,
+}: {
+  report: Report;
+  large?: boolean;
+}) => {
+  const lg = (classes: string) => (large ? ` ${classes}` : "");
   const animalName =
     (isKnown(report.animal_name) && report.animal_name) ||
     (report.animal_type
@@ -40,15 +47,21 @@ export const ReportCard = ({ report }: { report: Report }) => {
         whileHover={{ y: -2 }}
         transition={{ type: "spring", stiffness: 400, damping: 30 }}
         style={{ background: tone.card }}
-        className="flex h-full flex-col gap-1.5 rounded-[18px] p-1.5 sm:gap-2 sm:rounded-[20px] sm:p-2"
+        className={`flex h-full flex-col gap-1.5 rounded-[18px] p-1.5 sm:gap-2 sm:rounded-[20px] sm:p-2${lg("lg:rounded-[22px]")}`}
       >
-        <div className="text-brand/40 relative aspect-square w-full overflow-hidden rounded-[13px] bg-white sm:rounded-[14px]">
+        <div
+          className={`text-brand/40 relative aspect-square w-full overflow-hidden rounded-[13px] bg-white sm:rounded-[14px]${lg("lg:rounded-2xl")}`}
+        >
           {hasValidPhoto ? (
             <Image
               src={report.photo as string}
               alt={animalName}
               fill
-              sizes="(min-width: 640px) 25vw, 50vw"
+              sizes={
+                large
+                  ? "(min-width: 1024px) 320px, (min-width: 640px) 25vw, 50vw"
+                  : "(min-width: 640px) 25vw, 50vw"
+              }
               className="object-cover"
             />
           ) : (
@@ -58,16 +71,22 @@ export const ReportCard = ({ report }: { report: Report }) => {
             </div>
           )}
         </div>
-        <div className="flex flex-1 flex-col gap-0.5 px-1.5 pb-1.5 sm:px-2 sm:pb-2">
-          <h3 className="font-display text-foreground truncate text-lg leading-tight font-bold sm:text-[21px]">
+        <div
+          className={`flex flex-1 flex-col gap-0.5 px-1.5 pb-1.5 sm:px-2 sm:pb-2${lg("lg:gap-1 lg:pt-1")}`}
+        >
+          <h3
+            className={`font-display text-foreground truncate text-lg leading-tight font-bold sm:text-[21px]${lg("lg:text-[23px]")}`}
+          >
             {animalName}
           </h3>
-          <p className="text-muted-foreground truncate text-[13px] sm:text-sm">
+          <p
+            className={`text-muted-foreground truncate text-[13px] sm:text-sm${lg("lg:text-[15px]")}`}
+          >
             {zone}
           </p>
           <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
             <span
-              className="flex min-w-0 items-center gap-1.5 text-xs font-bold sm:text-[13px]"
+              className={`flex min-w-0 items-center gap-1.5 text-xs font-bold sm:text-[13px]${lg("lg:text-sm")}`}
               style={{ color: tone.label }}
             >
               <span
@@ -78,7 +97,7 @@ export const ReportCard = ({ report }: { report: Report }) => {
             </span>
             {when && (
               <span
-                className="shrink-0 text-xs tabular-nums sm:text-[13px]"
+                className={`shrink-0 text-xs tabular-nums sm:text-[13px]${lg("lg:text-sm")}`}
                 style={{ color: tone.time }}
               >
                 {when}
