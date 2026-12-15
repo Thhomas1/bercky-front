@@ -22,9 +22,17 @@ const pets = [
   { d: DOG, eyes: DOG_EYES, color: "#16A34A", x: 1180, y: 90, s: 3 },
 ];
 
-type TitlesProps = { searching?: number; newToday?: number };
+type TitlesProps = {
+  searching?: number;
+  newToday?: number;
+  returnedWeek?: number;
+};
 
-export const Titles = ({ searching = 0, newToday = 0 }: TitlesProps) => {
+export const Titles = ({
+  searching = 0,
+  newToday = 0,
+  returnedWeek = 0,
+}: TitlesProps) => {
   return (
     <section className="bg-brand relative isolate overflow-hidden text-white">
       <svg
@@ -118,7 +126,7 @@ export const Titles = ({ searching = 0, newToday = 0 }: TitlesProps) => {
             Encontré o vi uno
           </Link>
         </div>
-        {(searching > 0 || newToday > 0) && (
+        {(searching > 0 || newToday > 0 || returnedWeek > 0) && (
           <div className="flex flex-wrap gap-x-6 gap-y-1 pt-1">
             {searching > 0 && (
               <span className="flex items-baseline gap-2">
@@ -135,6 +143,18 @@ export const Titles = ({ searching = 0, newToday = 0 }: TitlesProps) => {
                 </span>
                 <span className="text-[#C5D0EC]">
                   {newToday === 1 ? "aviso nuevo hoy" : "avisos nuevos hoy"}
+                </span>
+              </span>
+            )}
+            {returnedWeek > 0 && (
+              <span className="flex items-baseline gap-2">
+                <span className="font-display text-[32px] font-black text-[#FFCF85] tabular-nums">
+                  {returnedWeek}
+                </span>
+                <span className="text-[#C5D0EC]">
+                  {returnedWeek === 1
+                    ? "volvió a casa esta semana"
+                    : "volvieron a casa esta semana"}
                 </span>
               </span>
             )}

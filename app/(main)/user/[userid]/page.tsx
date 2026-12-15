@@ -1,13 +1,15 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { ChevronLeft } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useGetUser } from "@/hooks/useGetUser";
 import { useGetUserReports } from "@/hooks/useGetUserReports";
 import type { PublicUser } from "@/types/user";
 import { Button } from "@/components/ui/button";
 import { ReportCard } from "@/components/ReportCard";
-import { ProfileHeader } from "@/components/profile/ProfileHeader";
+import { ProfileBand } from "@/components/profile/ProfileBand";
+import { statusOf } from "@/components/profile/MyReports";
+import { Status } from "@/types/enums";
 
 export default function UserProfilePage() {
   const params = useParams();
@@ -42,54 +44,57 @@ export default function UserProfilePage() {
   }
 
   const count = reports.length;
-  const zone = user.zone?.trim() || "Bernal";
+  const returned = reports.filter(
+    (r) => statusOf(r) === Status.Encontrado,
+  ).length;
 
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-6 px-5 pt-6 pb-32 sm:px-8 sm:pt-10">
-      <button
-        type="button"
-        onClick={() => router.back()}
-        className="text-muted-foreground hover:text-foreground flex items-center gap-1 self-start text-[15px] font-semibold"
-      >
-        <ChevronLeft className="size-[18px]" strokeWidth={2.2} />
-        Volver
-      </button>
-
-      <ProfileHeader
-        centered
+    <div className="pb-32 lg:pb-16">
+      <ProfileBand
         name={user.name}
         lastname={user.lastname ? `${user.lastname.charAt(0)}.` : null}
         photo={user.photo}
-        subtitle={
-          count > 0
-            ? `De ${zone}, ${count === 1 ? "1 reporte publicado" : `${count} reportes publicados`}`
-            : `De ${zone}`
-        }
+        zone={user.zone}
+        onBack={() => router.back()}
+        stats={[
+          {
+            value: count,
+            label: count === 1 ? "aviso publicado" : "avisos publicados",
+          },
+          {
+            value: returned,
+            label: returned === 1 ? "volvió a casa" : "volvieron a casa",
+            highlight: true,
+          },
+        ]}
       />
 
-      <p className="bg-muted text-muted-foreground rounded-[14px] px-3.5 py-3 text-sm leading-snug sm:mx-auto sm:max-w-md sm:text-center">
-        Para hablar con {user.name}, entrá a uno de sus reportes. Sus datos de
-        contacto no son públicos.
-      </p>
+      <div className="mx-auto flex max-w-5xl flex-col gap-5 px-5 pt-6 sm:px-8 sm:pt-9">
+        <p className="text-muted-foreground flex items-start gap-2 rounded-[16px] bg-[#EEF2FB] px-4 py-3 text-sm leading-snug">
+          <Lock className="text-brand mt-0.5 size-4 shrink-0" strokeWidth={2} />
+          Para hablar con {user.name}, entrá a uno de sus reportes. Sus datos de
+          contacto no son públicos.
+        </p>
 
-      <section className="flex flex-col gap-3.5">
-        <h2 className="font-display text-foreground text-[22px] font-extrabold tracking-[-0.01em] sm:text-[26px]">
-          Sus reportes
-        </h2>
-        {isLoadingReports && (
-          <p className="text-muted-foreground text-sm">Cargando reportes...</p>
-        )}
-        {!isLoadingReports && count === 0 && (
-          <p className="text-muted-foreground text-[15px]">
-            Todavía no publicó reportes.
-          </p>
-        )}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] sm:gap-4.5">
-          {reports.map((report) => (
-            <ReportCard key={report.id} report={report} />
-          ))}
-        </div>
-      </section>
+        <section className="flex flex-col gap-4">
+          <h2 className="font-display text-foreground text-[26px] font-black tracking-[-0.02em] sm:text-[28px]">
+            Sus avisos
+          </h2>
+          {isLoadingReports && (
+            <p className="text-muted-foreground text-sm">Cargando avisos...</p>
+          )}
+          {!isLoadingReports && count === 0 && (
+            <p className="text-muted-foreground text-[15px]">
+              Todavía no publicó avisos.
+            </p>
+          )}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] sm:gap-4.5">
+            {reports.map((report) => (
+              <ReportCard key={report.id} report={report} />
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

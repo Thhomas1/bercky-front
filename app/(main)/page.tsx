@@ -7,6 +7,7 @@ import Titles from "@/components/Titles";
 import { Report } from "@/types/report";
 import { Status } from "@/types/enums";
 import { useGetReports } from "@/hooks/useGetReports";
+import { isWithinDays } from "@/lib/report";
 import { Shelters } from "@/components/Shelters";
 import FAQ from "@/components/FAQ";
 import InstallNudge from "@/components/InstallNudge";
@@ -45,12 +46,22 @@ export default function Home() {
     (report) => statusOf(report) !== Status.Encontrado,
   ).length;
   const newToday = all.filter((report) => isToday(report.createdat)).length;
+  const returnedWeek = all.filter(
+    (report) =>
+      statusOf(report) === Status.Encontrado &&
+      !!report.statuschangedat &&
+      isWithinDays(report.statuschangedat, 7),
+  ).length;
 
   return (
     <div className="pb-4">
       <SeasonBanner />
       <InstallNudge />
-      <Titles searching={searching} newToday={newToday} />
+      <Titles
+        searching={searching}
+        newToday={newToday}
+        returnedWeek={returnedWeek}
+      />
 
       <NeighborhoodSection reports={all} />
 

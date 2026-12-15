@@ -17,6 +17,8 @@ export interface Report {
   animal_type?: string | null;
   lat?: number | null;
   lng?: number | null;
+  statuschangedat?: string | null;
+  comments_count?: number;
 }
 
 export interface ReportLocation {
