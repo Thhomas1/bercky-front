@@ -23,6 +23,13 @@ const shelters = [
     logo: "/images/serAnimal.jpg",
     instagram: "https://www.instagram.com/ser.animal/?hl=es",
   },
+  {
+    id: 3,
+    name: "Juntos x las patitas",
+    logo: "/images/juntosxlaspatitas.jpg",
+    contain: true,
+    instagram: "https://www.instagram.com/_juntosxlaspatitas",
+  },
 ];
 
 export const Shelters = () => {
@@ -50,7 +57,7 @@ export const Shelters = () => {
             ))}
           </ul>
         </div>
-        <div className="grid min-w-0 flex-[1_1_340px] grid-cols-2 gap-3 sm:gap-3.5">
+        <div className="grid min-w-0 flex-[1.4_1_340px] grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5">
           {shelters.map((shelter) => (
             <Link
               key={shelter.id}
@@ -65,13 +72,13 @@ export const Shelters = () => {
                   alt={shelter.name}
                   fill
                   sizes="(min-width: 640px) 240px, 45vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  className={`${shelter.contain ? "bg-white object-contain p-1" : "object-cover"} transition-transform duration-300 group-hover:scale-[1.03]`}
                 />
               </div>
               <span className="font-display text-base leading-tight font-bold sm:text-lg">
                 {shelter.name}
               </span>
-              <span className="text-brand mt-auto flex items-center gap-1 text-[13px] font-semibold sm:text-sm">
+              <span className="text-brand mt-auto flex items-center gap-1 text-[13px] font-semibold whitespace-nowrap sm:text-sm lg:text-[13px]">
                 Ver en Instagram
                 <ArrowUpRight className="size-3.5" strokeWidth={2.4} />
               </span>
@@ -79,7 +86,7 @@ export const Shelters = () => {
           ))}
           <a
             href={JOIN_MAIL}
-            className="col-span-2 flex items-center gap-3 rounded-[18px] border-[1.5px] border-dashed border-white/50 p-3.5 transition-colors hover:border-white hover:bg-white/8 sm:p-4"
+            className="col-span-1 flex flex-col items-start gap-3 rounded-[18px] border-[1.5px] border-dashed border-white/50 p-3.5 transition-colors hover:border-white hover:bg-white/8 sm:col-span-3 sm:flex-row sm:items-center sm:p-4"
           >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/15">
               <HeartHandshake className="size-5" strokeWidth={2} />
@@ -92,7 +99,10 @@ export const Shelters = () => {
                 Escribinos y te sumamos acá.
               </span>
             </span>
-            <ArrowUpRight className="size-5 shrink-0" strokeWidth={2.2} />
+            <ArrowUpRight
+              className="hidden size-5 shrink-0 sm:block"
+              strokeWidth={2.2}
+            />
           </a>
         </div>
       </div>
