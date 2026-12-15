@@ -6,8 +6,15 @@ import { PawPrint } from "lucide-react";
 import { motion } from "motion/react";
 import type { Report } from "@/types/report";
 import { Status } from "@/types/enums";
-import { statusNames, statusStyles } from "@/types/animal";
+import { statusNames } from "@/types/animal";
 import { isKnown, timeAgo } from "@/lib/report";
+import { pinColors } from "@/components/home/pins";
+
+const tint: Record<Status, { card: string; label: string; time: string }> = {
+  [Status.Perdido]: { card: "#FEF2F2", label: "#B42318", time: "#8B5A5A" },
+  [Status.Transito]: { card: "#FEF9E7", label: "#8A6100", time: "#8A7440" },
+  [Status.Encontrado]: { card: "#F0FDF4", label: "#146C34", time: "#4F7A5C" },
+};
 
 export const ReportCard = ({ report }: { report: Report }) => {
   const animalName =
@@ -22,16 +29,20 @@ export const ReportCard = ({ report }: { report: Report }) => {
   const hasValidPhoto = report.photo && report.photo.startsWith("http");
 
   const zone = report.zonereport?.trim() || "Zona sin indicar";
-  const when = timeAgo(report.createdat);
+  const when = timeAgo(report.createdat)
+    .replace("hace más de un mes", "+1 mes")
+    .replace("hace ", "");
+  const tone = tint[status];
 
   return (
     <Link href={`/report/${report.id}`} className="block h-full">
       <motion.article
         whileHover={{ y: -2 }}
         transition={{ type: "spring", stiffness: 400, damping: 30 }}
-        className="bg-card flex h-full flex-col overflow-hidden rounded-[18px] border sm:rounded-[20px]"
+        style={{ background: tone.card }}
+        className="flex h-full flex-col gap-1.5 rounded-[18px] p-1.5 sm:gap-2 sm:rounded-[20px] sm:p-2"
       >
-        <div className="bg-photo text-brand/40 relative aspect-square w-full">
+        <div className="text-brand/40 relative aspect-square w-full overflow-hidden rounded-[13px] bg-white sm:rounded-[14px]">
           {hasValidPhoto ? (
             <Image
               src={report.photo as string}
@@ -46,24 +57,34 @@ export const ReportCard = ({ report }: { report: Report }) => {
               <span className="text-muted-foreground text-xs">Sin foto</span>
             </div>
           )}
-          <span
-            className={`absolute top-2 left-2 rounded-full px-2.5 py-1 text-xs font-bold sm:top-2.5 sm:left-2.5 sm:text-[13px] ${statusStyles[status]}`}
-          >
-            {statusNames[status]}
-          </span>
         </div>
-        <div className="flex flex-col gap-1 px-3 pt-2.5 pb-3 sm:px-4 sm:pt-3.5 sm:pb-4">
-          <h3 className="font-display text-foreground text-lg leading-tight font-bold sm:text-[21px]">
+        <div className="flex flex-1 flex-col gap-0.5 px-1.5 pb-1.5 sm:px-2 sm:pb-2">
+          <h3 className="font-display text-foreground truncate text-lg leading-tight font-bold sm:text-[21px]">
             {animalName}
           </h3>
-          {report.description?.trim() && (
-            <p className="text-muted-foreground line-clamp-1 text-[13px] sm:text-[15px]">
-              {report.description}
-            </p>
-          )}
-          <p className="text-muted-foreground text-[13px] sm:text-sm">
-            {when ? `${zone}, ${when}` : zone}
+          <p className="text-muted-foreground truncate text-[13px] sm:text-sm">
+            {zone}
           </p>
+          <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
+            <span
+              className="flex min-w-0 items-center gap-1.5 text-xs font-bold sm:text-[13px]"
+              style={{ color: tone.label }}
+            >
+              <span
+                className="size-2 shrink-0 rounded-full"
+                style={{ background: pinColors[status] }}
+              />
+              <span className="truncate">{statusNames[status]}</span>
+            </span>
+            {when && (
+              <span
+                className="shrink-0 text-xs tabular-nums sm:text-[13px]"
+                style={{ color: tone.time }}
+              >
+                {when}
+              </span>
+            )}
+          </div>
         </div>
       </motion.article>
     </Link>
