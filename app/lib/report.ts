@@ -82,11 +82,19 @@ export const headline = (status: Status, animal?: Animal) => {
     return name
       ? `${name} busca a su familia`
       : `${capitalize(article)} ${noun} busca a su familia`;
+  if (status === Status.Encontrado)
+    return name
+      ? `${name} volvió a casa`
+      : `${capitalize(article)} ${noun} volvió a casa`;
   return `¿Es ${yours} ${article} ${noun}?`;
 };
 
 export const originLabel = (status: Status) =>
-  status === Status.Perdido ? "Se perdió en" : "Lo encontraron en";
+  status === Status.Perdido
+    ? "Se perdió en"
+    : status === Status.Visto
+      ? "Lo vieron en"
+      : "Lo encontraron en";
 
 export const isSighting = (comment: Comment) => comment.kind === "avistamiento";
 

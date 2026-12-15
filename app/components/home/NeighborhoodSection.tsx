@@ -25,6 +25,7 @@ const NeighborhoodMap = dynamic(() => import("./NeighborhoodMap"), {
 
 const legend = [
   { status: Status.Perdido, label: "Perdidos" },
+  { status: Status.Visto, label: "Vistos" },
   { status: Status.Encontrado, label: "Encontrados" },
   { status: Status.Transito, label: "En tránsito" },
 ];

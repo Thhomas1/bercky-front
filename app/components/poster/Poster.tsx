@@ -19,12 +19,14 @@ const titles: Record<Status, string> = {
   [Status.Perdido]: "SE BUSCA",
   [Status.Encontrado]: "¿ES TUYO?",
   [Status.Transito]: "BUSCA SU CASA",
+  [Status.Visto]: "¿ES TUYO?",
 };
 
 const calls: Record<Status, string> = {
   [Status.Perdido]: "¿Lo viste? Escaneá el código y avisale a su familia.",
   [Status.Encontrado]: "¿Es tu mascota? Escaneá el código para recuperarla.",
   [Status.Transito]: "¿Es tu mascota? Escaneá el código para recuperarla.",
+  [Status.Visto]: "¿Es tu mascota? Escaneá el código para ver dónde la vieron.",
 };
 
 const longDate = (date: string) =>

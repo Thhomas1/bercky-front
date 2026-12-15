@@ -19,6 +19,7 @@ import PosterPromo from "@/components/home/PosterPromo";
 const filters = [
   { value: "todos", label: "Todos" },
   { value: Status.Perdido, label: "Perdidos" },
+  { value: Status.Visto, label: "Vistos" },
   { value: Status.Encontrado, label: "Encontrados" },
   { value: Status.Transito, label: "En tránsito" },
 ] as const;

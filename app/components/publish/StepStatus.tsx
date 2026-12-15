@@ -1,4 +1,4 @@
-import { Check, Eye, House, Megaphone, Sparkles } from "lucide-react";
+import { Check, Eye, Heart, House, Megaphone, Sparkles } from "lucide-react";
 import { Status } from "@/types/enums";
 import { statusOptions } from "./publish";
 import { StepIntro } from "./StepIntro";
@@ -6,7 +6,8 @@ import { StepIntro } from "./StepIntro";
 const icons = {
   [Status.Perdido]: Megaphone,
   [Status.Transito]: House,
-  [Status.Encontrado]: Eye,
+  [Status.Encontrado]: Heart,
+  [Status.Visto]: Eye,
 };
 
 export const StepStatus = ({

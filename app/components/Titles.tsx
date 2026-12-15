@@ -120,7 +120,7 @@ export const Titles = ({
             Perdí a mi mascota
           </Link>
           <Link
-            href="/report/create?estado=encontrado"
+            href="/report/create"
             className="font-display flex h-14 items-center justify-center rounded-2xl border-[1.5px] border-white/35 bg-white/12 px-6 text-lg font-extrabold transition-colors duration-150 hover:bg-white/20 active:scale-[0.98]"
           >
             Encontré o vi uno

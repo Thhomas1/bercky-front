@@ -12,6 +12,7 @@ export enum Status {
   Perdido = "perdido",
   Encontrado = "encontrado",
   Transito = "transito",
+  Visto = "visto",
 }
 
 export enum Size {

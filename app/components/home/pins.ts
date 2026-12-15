@@ -4,6 +4,7 @@ export const pinColors: Record<Status, string> = {
   [Status.Perdido]: "#DC2626",
   [Status.Transito]: "#EAB308",
   [Status.Encontrado]: "#16A34A",
+  [Status.Visto]: "#7C3AED",
 };
 
 const shapes: Record<string, { body: string; eyes: [number, number][] }> = {

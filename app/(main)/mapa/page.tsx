@@ -25,13 +25,19 @@ const NeighborhoodMap = dynamic(
 const filters = [
   { value: "todos", label: "Todos" },
   { value: Status.Perdido, label: "Perdidos" },
+  { value: Status.Visto, label: "Vistos" },
   { value: Status.Encontrado, label: "Encontrados" },
   { value: Status.Transito, label: "En tránsito" },
 ] as const;
 
 type Filter = (typeof filters)[number]["value"];
 
-const legend = [Status.Perdido, Status.Transito, Status.Encontrado];
+const legend = [
+  Status.Perdido,
+  Status.Visto,
+  Status.Transito,
+  Status.Encontrado,
+];
 
 const shortAgo = (date: string) =>
   timeAgo(date).replace("hace más de un mes", "+1 mes").replace("hace ", "");

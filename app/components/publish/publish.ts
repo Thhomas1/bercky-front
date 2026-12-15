@@ -53,17 +53,18 @@ export const statusOptions = [
     title: "Encontré una y la tengo en casa",
     text: "La cuido hasta que aparezca su familia",
   },
-  // {
-  //   value: Status.Encontrado,
-  //   title: "Lo encontre",
-  //   text: "Se donde está",
-  // },
+  {
+    value: Status.Visto,
+    title: "Lo vi por ahí",
+    text: "Le saqué una foto y siguió su camino",
+  },
 ] as const;
 
 export const placeTitles: Record<Status, string> = {
   [Status.Perdido]: "¿Dónde se perdió?",
   [Status.Transito]: "¿Dónde la encontraste?",
-  [Status.Encontrado]: "¿Dónde la viste?",
+  [Status.Encontrado]: "¿Dónde la encontraste?",
+  [Status.Visto]: "¿Dónde la viste?",
 };
 
 export const whenOptions: { value: When; label: string }[] = [
@@ -101,7 +102,8 @@ export const quickDetails = [
 const verbs: Record<Status, string> = {
   [Status.Perdido]: "Se perdió",
   [Status.Transito]: "La encontré",
-  [Status.Encontrado]: "La vi",
+  [Status.Encontrado]: "La encontré",
+  [Status.Visto]: "La vi",
 };
 
 const whenWords: Record<When, string> = {

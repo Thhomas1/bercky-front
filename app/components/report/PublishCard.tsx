@@ -87,7 +87,7 @@ export const PublishCard = () => (
           Perdí
         </Link>
         <Link
-          href="/report/create?estado=encontrado"
+          href="/report/create"
           className="text-brand flex h-9 items-center justify-center rounded-[10px] bg-white text-[13px] font-bold transition-transform active:scale-[0.97] sm:h-10 sm:text-sm lg:h-11 lg:text-[15px]"
         >
           Encontré

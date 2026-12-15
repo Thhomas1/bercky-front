@@ -22,6 +22,7 @@ export const validateImage = (files?: FileList) => {
 export const filters: { label: string; value: Status | null }[] = [
   { label: "Todos", value: null },
   { label: "Perdidos", value: Status.Perdido },
+  { label: "Vistos", value: Status.Visto },
   { label: "En tránsito", value: Status.Transito },
   { label: "Encontrados", value: Status.Encontrado },
 ];

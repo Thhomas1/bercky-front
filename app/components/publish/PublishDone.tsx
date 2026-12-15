@@ -15,10 +15,14 @@ const tips: Record<Status, string[]> = {
     "Revisá los avisos de perdidos cerca tuyo.",
     "Pedí que te muestren una foto de antes al reclamarlo.",
   ],
-  [Status.Encontrado]: [
+  [Status.Visto]: [
     "Si lo volvés a ver, sumá un avistamiento.",
     "Revisá los avisos de perdidos cerca tuyo.",
     "Si se deja, revisale el collar o la chapita.",
+  ],
+  [Status.Encontrado]: [
+    "Gracias por avisarle al barrio.",
+    "Si podés, contá cómo volvió a casa.",
   ],
 };
 

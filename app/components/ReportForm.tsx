@@ -138,26 +138,29 @@ export default function ReportForm() {
             <label className="text-foreground text-sm font-semibold">
               ¿Cuál es la situación?
             </label>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {[Status.Perdido, Status.Transito, Status.Encontrado].map(
-                (statusOption) => (
-                  <label
-                    key={statusOption}
-                    className="bg-background hover:bg-muted border-input has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:checked]:text-brand dark:has-[:checked]:text-brand flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition-all"
-                  >
-                    <input
-                      type="radio"
-                      value={statusOption}
-                      className="sr-only"
-                      defaultChecked={statusOption === Status.Perdido}
-                      {...register("status", {
-                        required: "Seleccioná una opción",
-                      })}
-                    />
-                    {statusLabels[statusOption]}
-                  </label>
-                ),
-              )}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {[
+                Status.Perdido,
+                Status.Visto,
+                Status.Transito,
+                Status.Encontrado,
+              ].map((statusOption) => (
+                <label
+                  key={statusOption}
+                  className="bg-background hover:bg-muted border-input has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:checked]:text-brand dark:has-[:checked]:text-brand flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition-all"
+                >
+                  <input
+                    type="radio"
+                    value={statusOption}
+                    className="sr-only"
+                    defaultChecked={statusOption === Status.Perdido}
+                    {...register("status", {
+                      required: "Seleccioná una opción",
+                    })}
+                  />
+                  {statusLabels[statusOption]}
+                </label>
+              ))}
             </div>
           </div>
 

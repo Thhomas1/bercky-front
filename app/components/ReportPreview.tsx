@@ -30,6 +30,7 @@ const storyTitle: Record<Status, string> = {
   [Status.Perdido]: "Lo que cuenta su familia",
   [Status.Encontrado]: "Lo que cuenta quien lo encontró",
   [Status.Transito]: "Lo que cuenta quien lo cuida",
+  [Status.Visto]: "Lo que cuenta quien lo vio",
 };
 
 const byDateDesc = (a: Comment, b: Comment) =>
