@@ -6,11 +6,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { toast } from "sonner";
-import { Pencil, Send } from "lucide-react";
+import { Link2, Pencil, Send } from "lucide-react";
 import type { Comment } from "@/types/comment";
 import { useCreateComment } from "@/hooks/useCreateComment";
 import { useUpdateComment } from "@/hooks/useUpdateComment";
 import { timeAgo } from "@/lib/report";
+import { MATCH_PREFIX, matchLink } from "@/lib/matches";
 
 interface CommentListProps {
   comments: Comment[];
@@ -110,6 +111,36 @@ export const CommentList = ({
   );
 };
 
+const CommentBody = ({ content }: { content: string }) => {
+  const linked = content.startsWith(MATCH_PREFIX) ? matchLink(content) : null;
+  if (!linked)
+    return (
+      <p className="text-muted-foreground text-[15px] leading-relaxed break-words sm:text-base">
+        {content}
+      </p>
+    );
+  const [text, note] = content
+    .slice(MATCH_PREFIX.length + 1)
+    .replace(/\s*Ver aviso: \/report\/\d+/, "")
+    .split("\n");
+  return (
+    <div className="mt-1 flex flex-col gap-2 rounded-2xl bg-[#EEF2FB] p-3">
+      <span className="text-brand flex items-center gap-1.5 text-xs font-bold">
+        <Link2 className="size-3.5" strokeWidth={2.4} />
+        Posible coincidencia
+      </span>
+      <p className="text-foreground text-[15px] leading-snug">{text.trim()}</p>
+      {note && <p className="text-muted-foreground text-sm italic">{note}</p>}
+      <Link
+        href={`/report/${linked}`}
+        className="bg-brand self-start rounded-[10px] px-3.5 py-2 text-sm font-bold text-white"
+      >
+        Ver el otro aviso
+      </Link>
+    </div>
+  );
+};
+
 const CommentRow = ({
   comment,
   reportId,
@@ -202,9 +233,7 @@ const CommentRow = ({
             </div>
           </div>
         ) : (
-          <p className="text-muted-foreground text-[15px] leading-relaxed break-words sm:text-base">
-            {comment.content}
-          </p>
+          <CommentBody content={comment.content} />
         )}
         {comment.photo && (
           <div className="relative mt-2 size-32 overflow-hidden rounded-xl">

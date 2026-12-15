@@ -16,6 +16,7 @@ import { LastSeenCard } from "./report/LastSeenCard";
 import { ReportActions } from "./report/ReportActions";
 import { SightingsTimeline } from "./report/SightingsTimeline";
 import { CommentList } from "./report/CommentList";
+import { MatchSection } from "./report/MatchSection";
 import {
   animalLabel,
   describeAnimal,
@@ -147,6 +148,19 @@ export const ReportPreview = ({ id: reportId }: { id: number }) => {
             </p>
           </section>
         )}
+
+        <MatchSection
+          target={{
+            id: report.id,
+            status,
+            type: report.animal?.type,
+            createdat: report.createdat,
+            location: report.location,
+          }}
+          targetName={label}
+          targetPlace={origin || report.zonereport || "Bernal"}
+          currentUserName={currentUser?.name}
+        />
 
         {(status === Status.Perdido || sightings.length > 0) && (
           <SightingsTimeline
