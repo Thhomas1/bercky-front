@@ -14,7 +14,10 @@ export default function Footer() {
             <Link href="/report/create" className="hover:underline">
               Publicar aviso
             </Link>
-            <a href="mailto:soporte@bercky.app" className="hover:underline">
+            <a
+              href="mailto:thomasromero0921@gmail.com"
+              className="hover:underline"
+            >
               Contacto
             </a>
           </nav>

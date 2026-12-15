@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
+import InstallGuide from "@/components/InstallGuide";
 import { ChevronDown } from "lucide-react";
 
 interface FAQItem {
@@ -39,6 +40,10 @@ export default function FAQ() {
       ),
     },
     {
+      question: "¿Cómo instalo Bercky en mi celular?",
+      answer: <InstallGuide />,
+    },
+    {
       question: "¿Cómo puedo colaborar con los refugios de Bernal?",
       answer:
         "En la sección de refugios tenés sus redes. Podés ayudar con donaciones, alimento balanceado, mantas o siendo hogar de tránsito.",
@@ -72,9 +77,9 @@ export default function FAQ() {
                 />
               </button>
               {isOpen && (
-                <p className="text-muted-foreground px-4 pb-3.5 text-sm leading-relaxed sm:px-5 sm:pb-4 sm:text-[15px]">
+                <div className="text-muted-foreground px-4 pb-3.5 text-sm leading-relaxed sm:px-5 sm:pb-4 sm:text-[15px]">
                   {item.answer}
-                </p>
+                </div>
               )}
             </div>
           );
