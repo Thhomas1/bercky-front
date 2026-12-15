@@ -6,7 +6,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, SubmitHandler } from "react-hook-form";
 import { toast } from "sonner";
-import { Link2, Pencil, Send } from "lucide-react";
+import { ImagePlus, Link2, Pencil, Send, X } from "lucide-react";
+import { ACCEPTED_IMAGE_TYPES, validateImage } from "@/lib/utils";
 import type { Comment } from "@/types/comment";
 import { useCreateComment } from "@/hooks/useCreateComment";
 import { useUpdateComment } from "@/hooks/useUpdateComment";
@@ -22,6 +23,7 @@ interface CommentListProps {
 
 type CommentFormValues = {
   content: string;
+  photo?: FileList;
 };
 
 export const CommentList = ({
@@ -36,7 +38,9 @@ export const CommentList = ({
     register,
     handleSubmit,
     reset,
-    formState: { isValid },
+    watch,
+    resetField,
+    formState: { isValid, errors },
   } = useForm<CommentFormValues>({
     defaultValues: { content: "" },
     mode: "onChange",
@@ -54,10 +58,15 @@ export const CommentList = ({
       return;
     }
     createComment(
-      { content: data.content.trim() },
-      { onSuccess: () => reset() },
+      { content: data.content.trim(), photo: data.photo?.[0] },
+      {
+        onSuccess: () => reset(),
+        onError: (error) => toast.error(error.message),
+      },
     );
   };
+
+  const photo = watch("photo")?.[0];
 
   return (
     <section className="flex flex-col gap-3.5">
@@ -88,7 +97,7 @@ export const CommentList = ({
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="mt-1 flex gap-2 lg:max-w-xl"
+        className="mt-1 flex flex-wrap gap-2 lg:max-w-xl"
       >
         <label className="flex flex-1">
           <span className="sr-only">Escribí un comentario</span>
@@ -100,6 +109,19 @@ export const CommentList = ({
             className="border-input text-foreground placeholder:text-muted-foreground focus-visible:ring-ring h-12 flex-1 rounded-[14px] border bg-white px-3.5 text-base focus-visible:ring-2 focus-visible:outline-none disabled:opacity-50"
           />
         </label>
+        <label
+          aria-label="Adjuntar foto"
+          className="bg-brand-soft text-brand flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-[14px] transition-colors has-[:disabled]:opacity-50 has-[:focus-visible]:ring-2"
+        >
+          <ImagePlus className="size-[18px]" strokeWidth={2} />
+          <input
+            type="file"
+            accept={ACCEPTED_IMAGE_TYPES}
+            disabled={isPending}
+            className="sr-only"
+            {...register("photo", { validate: validateImage })}
+          />
+        </label>
         <button
           type="submit"
           disabled={isPending || !isValid}
@@ -108,6 +130,26 @@ export const CommentList = ({
         >
           <Send className="size-[18px]" strokeWidth={2} />
         </button>
+        {errors.photo ? (
+          <p role="alert" className="text-destructive w-full text-sm">
+            {errors.photo.message}
+          </p>
+        ) : (
+          photo && (
+            <p className="text-muted-foreground flex w-full items-center gap-1.5 text-sm">
+              <span className="truncate">{photo.name}</span>
+              <button
+                type="button"
+                onClick={() => resetField("photo")}
+                disabled={isPending}
+                aria-label="Quitar foto"
+                className="hover:text-foreground p-1"
+              >
+                <X className="size-3.5" />
+              </button>
+            </p>
+          )
+        )}
       </form>
     </section>
   );
@@ -238,12 +280,12 @@ const CommentRow = ({
           <CommentBody content={comment.content} />
         )}
         {comment.photo && (
-          <div className="relative mt-2 size-32 overflow-hidden rounded-xl">
+          <div className="relative mt-2 aspect-[4/3] w-full max-w-[260px] overflow-hidden rounded-xl sm:max-w-[320px] lg:max-w-[360px]">
             <Image
               src={comment.photo}
               alt={`Foto del comentario de ${comment.user.name}`}
               fill
-              sizes="128px"
+              sizes="(min-width: 1024px) 360px, (min-width: 640px) 320px, 260px"
               className="object-cover"
             />
           </div>

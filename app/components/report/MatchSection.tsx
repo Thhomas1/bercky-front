@@ -28,6 +28,7 @@ interface MatchSectionProps {
   targetName: string;
   targetPlace: string;
   currentUserName?: string;
+  className?: string;
 }
 
 const Thumb = ({
@@ -62,6 +63,7 @@ export const MatchSection = ({
   targetName,
   targetPlace,
   currentUserName,
+  className = "",
 }: MatchSectionProps) => {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -121,7 +123,9 @@ export const MatchSection = ({
   };
 
   return (
-    <section className="flex flex-col gap-3.5 rounded-[26px] bg-[#EEF2FB] p-4 sm:p-5">
+    <section
+      className={`flex flex-col gap-3.5 rounded-[26px] bg-[#EEF2FB] p-4 sm:p-5 ${className}`}
+    >
       <div className="flex flex-col gap-1">
         <span className="text-brand flex items-center gap-2 text-[13px] font-bold">
           <Sparkles className="size-4" strokeWidth={2.2} />

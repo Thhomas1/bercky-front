@@ -166,8 +166,8 @@ export const ReportPreview = ({ id: reportId }: { id: number }) => {
           isLoading={isLoadingComments}
         />
       </div>
-      {/* agregar un padding */}
       <MatchSection
+        className="mx-5 mt-9 sm:mx-0 sm:mt-11 lg:col-start-1 lg:mt-12"
         target={{
           id: report.id,
           status,

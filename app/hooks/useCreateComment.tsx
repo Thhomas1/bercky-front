@@ -7,6 +7,7 @@ interface CreateCommentParams {
   kind?: CommentKind;
   place?: string;
   seen_at?: string;
+  photo?: File;
 }
 
 export const useCreateComment = (reportId: number) => {
@@ -22,13 +23,19 @@ export const useCreateComment = (reportId: number) => {
       if (!session?.access_token) {
         throw new Error("Debes iniciar sesión para comentar");
       }
+      const { photo, ...fields } = params;
+      const body = new FormData();
+      for (const [key, value] of Object.entries(fields)) {
+        if (value !== undefined) body.append(key, value);
+      }
+      if (photo) body.append("imageFile", photo);
+
       const res = await fetch(`${apiUrl}/comments/${reportId}/comments`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           Authorization: `Bearer ${session.access_token}`,
         },
-        body: JSON.stringify(params),
+        body,
       });
 
       if (!res.ok) {
