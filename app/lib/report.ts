@@ -15,6 +15,16 @@ export const timeAgo = (date: string) => {
   return rest ? `hace ${days}d ${rest}hs` : `hace ${days}d`;
 };
 
+export const joinPlace = (spotted?: string | null, zone?: string | null) => {
+  const a = spotted?.trim() ?? "";
+  const b = zone?.trim() ?? "";
+  const la = a.toLowerCase();
+  const lb = b.toLowerCase();
+  if (!lb || la.includes(lb)) return a;
+  if (!la || lb.includes(la)) return b;
+  return `${a}, ${b}`;
+};
+
 const unknownValues = ["", "-", "desconocido", "desconocida", "sin nombre"];
 
 export const isKnown = (value?: string | null): value is string =>

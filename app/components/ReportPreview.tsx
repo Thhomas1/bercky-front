@@ -20,6 +20,7 @@ import {
   isSighting,
   reportStatus,
   reportUrl,
+  joinPlace,
 } from "@/lib/report";
 
 const storyTitle: Record<Status, string> = {
@@ -54,9 +55,7 @@ export const ReportPreview = ({ id: reportId }: { id: number }) => {
   const comments: Comment[] = commentsData ?? [];
   const sightings = comments.filter(isSighting).sort(byDateDesc);
   const plainComments = comments.filter((c) => !isSighting(c)).sort(byDateAsc);
-  const origin = [report.spotted, report.zonereport]
-    .filter((part) => part?.trim())
-    .join(", ");
+  const origin = joinPlace(report.spotted, report.zonereport);
   const author = report.user?.name;
   const description = describeAnimal(report.animal);
   const shareText = `${headline(status, report.animal)}${description ? ` (${description})` : ""} en ${report.zonereport || "Bernal"}.`;

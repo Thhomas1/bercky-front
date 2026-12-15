@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { Status } from "@/types/enums";
 import type { Comment } from "@/types/comment";
 import type { ReportLocation } from "@/types/report";
-import { originLabel, timeAgo } from "@/lib/report";
+import { joinPlace, originLabel, timeAgo } from "@/lib/report";
 
 const Map = dynamic(() => import("@/components/Map"), { ssr: false });
 
@@ -29,9 +29,7 @@ export const LastSeenCard = ({
 }: LastSeenCardProps) => {
   const fromSighting = !!lastSighting?.place;
   const title = fromSighting ? "Visto por última vez" : originLabel(status);
-  const place = fromSighting
-    ? lastSighting.place
-    : [spotted, zone].filter((part) => part?.trim()).join(", ");
+  const place = fromSighting ? lastSighting.place : joinPlace(spotted, zone);
   const when = fromSighting
     ? `${capitalizeFirst(timeAgo(lastSighting.seen_at ?? lastSighting.createdat))}, según ${lastSighting.user.name}`
     : capitalizeFirst(timeAgo(createdat));
