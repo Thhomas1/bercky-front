@@ -52,10 +52,6 @@ export default function ProfilePage() {
 
       <MyReports reports={reports} isLoading={isLoadingReports} />
 
-      <div className="border-t pt-6">
-        <LogoutButton />
-      </div>
-
       <EditProfileSheet
         open={isEditing}
         onOpenChange={setIsEditing}

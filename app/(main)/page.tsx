@@ -87,7 +87,7 @@ export default function Home() {
       <section className="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-7 pb-10 sm:gap-5 sm:px-8 sm:pt-12 sm:pb-14">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-foreground text-[25px] font-extrabold tracking-[-0.015em] sm:text-[34px]">
-            Buscando casa
+            Buscando hogar
           </h2>
           <Link
             href="/report"

@@ -12,7 +12,7 @@ export const SeasonBanner = () => {
         <PartyPopper className="size-5 shrink-0" strokeWidth={2} />
         <span>
           <strong className="font-bold">Se vienen las fiestas.</strong> Mirá
-          cómo cuidar
+          cómo cuidar a tu compañero
         </span>
       </span>
     </a>
