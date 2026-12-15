@@ -92,8 +92,8 @@ export const NeighborhoodSection = ({ reports }: { reports: Report[] }) => {
         </Link>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6">
-        <div className="relative isolate h-[360px] overflow-hidden rounded-[24px] border sm:h-[460px] lg:order-2 lg:h-[540px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6">
+        <div className="relative isolate h-[360px] min-w-0 overflow-hidden rounded-[24px] border sm:h-[460px] lg:order-2 lg:h-[540px]">
           <NeighborhoodMap
             points={points}
             selectedId={selected.id}

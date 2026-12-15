@@ -8,9 +8,11 @@ export const timeAgo = (date: string) => {
   if (Number.isNaN(minutes) || minutes < 0) return "";
   if (minutes < 60) return `hace ${Math.max(minutes, 1)} min`;
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `hace ${hours} h`;
+  if (hours < 24) return `hace ${hours}hs`;
   const days = Math.floor(hours / 24);
-  return days === 1 ? "ayer" : `hace ${days} días`;
+  if (days >= 30) return "hace más de un mes";
+  const rest = hours % 24;
+  return rest ? `hace ${days}d ${rest}hs` : `hace ${days}d`;
 };
 
 const unknownValues = ["", "-", "desconocido", "desconocida", "sin nombre"];
