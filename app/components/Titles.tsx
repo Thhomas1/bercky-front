@@ -106,7 +106,7 @@ export const Titles = ({
         className="mx-auto flex max-w-6xl flex-col gap-5 px-5 pt-10 pb-12 sm:gap-6 sm:px-8 sm:pt-20 sm:pb-24"
       >
         <h1 className="font-display max-w-[680px] text-[42px] leading-[0.98] font-black tracking-[-0.035em] text-balance sm:text-7xl">
-          Entre Vecinos, vuelven a <span className="text-[#FFCF85]">casa</span>
+          Entre vecinos, vuelven a <span className="text-[#FFCF85]">casa</span>
         </h1>
         <p className="max-w-xl text-base leading-relaxed text-[#C5D0EC] sm:text-lg">
           Si perdiste a tu mascota o viste una suelta, avisale a los vecinos en

@@ -84,13 +84,13 @@ export const PublishCard = () => (
           href="/report/create?estado=perdido"
           className="bg-brand flex h-9 items-center justify-center rounded-[10px] text-[13px] font-bold text-white transition-transform active:scale-[0.97] sm:h-10 sm:text-sm lg:h-11 lg:text-[15px]"
         >
-          Perdí
+          Lo Perdi
         </Link>
         <Link
           href="/report/create"
           className="text-brand flex h-9 items-center justify-center rounded-[10px] bg-white text-[13px] font-bold transition-transform active:scale-[0.97] sm:h-10 sm:text-sm lg:h-11 lg:text-[15px]"
         >
-          Encontré
+          Vi uno
         </Link>
       </div>
     </div>

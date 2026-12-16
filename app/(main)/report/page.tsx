@@ -131,7 +131,7 @@ export const ReportPage = () => {
             Reportes de Bernal
           </h1>
           <p className="max-w-xl text-[15px] leading-relaxed text-[#C5D0EC] sm:text-lg">
-            Los más nuevos primero. Si reconocés a alguno, entrá y avisá.
+            Si reconocés a alguno, entrá y avisa.
           </p>
           {(searching > 0 || newToday > 0) && (
             <div className="flex flex-wrap gap-x-5 gap-y-1 pt-1">

@@ -25,7 +25,7 @@ export const StepReview = ({
   const rows = [
     {
       step: 0,
-      label: "Qué pasó",
+      label: "Que paso",
       value: statusOptions.find((o) => o.value === values.status)?.title,
     },
     { step: 1, label: "Foto", value: photo ? "1 foto" : "Sin foto" },
@@ -38,7 +38,7 @@ export const StepReview = ({
     },
     {
       step: 3,
-      label: "Sobre él",
+      label: "Sobre él/ella",
       value: [
         values.animal_type,
         size?.toLowerCase(),

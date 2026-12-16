@@ -35,10 +35,10 @@ export const emptyValues: PublishValues = {
 };
 
 export const steps = [
-  { id: "status", label: "Qué pasó" },
+  { id: "status", label: "Que paso" },
   { id: "photo", label: "Foto" },
   { id: "place", label: "Dónde y cuándo" },
-  { id: "animal", label: "Sobre él" },
+  { id: "animal", label: "Sobre él/ella" },
   { id: "review", label: "Revisar" },
 ] as const;
 

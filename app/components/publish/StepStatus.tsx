@@ -18,10 +18,7 @@ export const StepStatus = ({
   onChange: (value: Status) => void;
 }) => (
   <>
-    <StepIntro
-      title="¿Qué pasó?"
-      text="Elegí la opción que mejor te describe. Después la podés cambiar."
-    />
+    <StepIntro title="Que pasó?" text="Elegí una opción." />
     <div
       role="radiogroup"
       aria-label="Situación"
