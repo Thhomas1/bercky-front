@@ -9,7 +9,7 @@ export const PosterPromo = () => (
       </h2>
       <p className="text-muted-foreground max-w-md text-[15px] leading-relaxed sm:text-[17px]">
         Se arma solo con la foto y los datos de tu aviso. Pegalo en la
-        veterinaria, la panadería o la parada del colectivo.
+        veterinaria, la panadería o en la parada del bondi
       </p>
       <Link
         href="/profile"

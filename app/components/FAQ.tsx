@@ -35,7 +35,7 @@ export default function FAQ() {
           >
             Encontré o vi uno
           </Link>{" "}
-          con la esquina donde lo viste, para que sus dueños lo reconozcan.
+          , para que sus dueños lo reconozcan.
         </>
       ),
     },
@@ -43,11 +43,11 @@ export default function FAQ() {
       question: "¿Cómo instalo Bercky en mi celular?",
       answer: <InstallGuide />,
     },
-    {
-      question: "¿Cómo puedo colaborar con los refugios de Bernal?",
-      answer:
-        "En la sección de refugios tenés sus redes. Ayudalos con donaciones, alimento balanceado, mantas o siendo hogar de tránsito.",
-    },
+    // {
+    //   question: "¿Cómo puedo colaborar con los refugios de Bernal?",
+    //   answer:
+    //     "En la sección de refugios tenés sus redes. Ayudalos con donaciones, alimento balanceado, mantas o siendo hogar de tránsito.",
+    // },
   ];
 
   const toggleFAQ = (index: number) => {

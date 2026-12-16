@@ -68,7 +68,7 @@ export const StepPlace = ({
     <>
       <StepIntro
         title={placeTitles[status]}
-        text="Tocá el mapa donde pasó y avisale a los vecinos"
+        text="Tocá el mapa donde sucedió y avisale a los vecinos"
       />
       <div className="flex flex-col gap-2">
         <div className="relative isolate">

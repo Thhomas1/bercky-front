@@ -83,8 +83,7 @@ export const StepReview = ({
       </div>
       <div className="bg-muted text-muted-foreground flex items-start gap-2.5 rounded-2xl px-4 py-3.5 text-sm leading-relaxed">
         <Lock className="text-brand mt-0.5 size-[18px] shrink-0" />
-        Tu teléfono solo lo ven vecinos con cuenta en Bercky. Nunca aparece en
-        el cartel.
+        Tu teléfono solo lo ven vecinos con cuenta en Bercky.
       </div>
       {error && (
         <p

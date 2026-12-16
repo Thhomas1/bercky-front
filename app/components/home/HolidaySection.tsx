@@ -14,7 +14,7 @@ const phases = [
     items: [
       {
         title: "Chapita con tu teléfono",
-        text: "Aunque no salga nunca a la calle. Es lo primero que mira quien lo encuentra.",
+        text: "Aunque no salga nunca a la calle, es lo primero que mira quien lo encuentra.",
       },
       {
         title: "Foto nueva, de cara y de cuerpo entero",
@@ -56,11 +56,11 @@ const phases = [
       },
       {
         title: "Recorré 10 cuadras",
-        text: "Llamalo por su nombre. Asustados suelen esconderse cerca.",
+        text: "Llamalo por su nombre. Si se encuentran asustados suelen esconderse cerca.",
       },
       {
         title: "Avisá a refugios y veterinarias",
-        text: "Imprimí el cartel con QR y dejalo en los comercios del barrio.",
+        text: "Imprimí el cartel y dejalo en los comercios del barrio.",
       },
     ],
   },
@@ -376,9 +376,9 @@ export const HolidaySection = () => {
               className="flex h-[50px] items-center justify-center gap-2 rounded-[14px] bg-white px-3 text-[15px] font-bold whitespace-nowrap text-[#0F1B3D] transition-transform active:scale-[0.98] sm:flex-1"
             >
               <Megaphone className="size-[18px] shrink-0" />
-              Se escapó: publicar aviso
+              Se escapo? Publica un aviso
             </Link>
-            <ShareButton
+            {/* <ShareButton
               text="Se vienen las fiestas: así cuidás a tu mascota de la pirotecnia."
               url={
                 typeof window === "undefined"
@@ -387,7 +387,7 @@ export const HolidaySection = () => {
               }
               label="Compartir consejos"
               className="h-[50px] rounded-[14px] border-[1.5px] border-[#FFB547] bg-transparent text-[15px] font-bold text-[#FFCF85] hover:bg-[#FFB547]/10 sm:h-[50px] sm:flex-1"
-            />
+            /> */}
           </div>
         </div>
       </div>

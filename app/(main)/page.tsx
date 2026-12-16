@@ -128,7 +128,8 @@ export default function Home() {
 
       <HolidaySection />
       <PosterPromo />
-      <Shelters />
+      {/*@TODO add this when we talk to the partners */}
+      {/* <Shelters /> */}
       <FAQ />
     </div>
   );

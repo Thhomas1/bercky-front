@@ -229,9 +229,6 @@ export const PublishFlow = () => {
           ASÍ LO VAN A VER
         </span>
         <PublishPreview values={values} photo={preview} />
-        <span className="text-muted-foreground text-[13px] leading-relaxed">
-          Se actualiza mientras completás. El borrador se guarda solo.
-        </span>
       </aside>
     </div>
   );
