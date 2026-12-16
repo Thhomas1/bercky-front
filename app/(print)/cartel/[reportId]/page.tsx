@@ -33,11 +33,10 @@ export default function PosterPage({
             type="button"
             onClick={() => window.print()}
             disabled={!report}
-            className="bg-brand flex h-11 items-center gap-2 rounded-xl px-4 text-[15px] font-bold text-white transition-transform active:scale-[0.98] disabled:opacity-50 sm:px-5"
+            className="bg-brand hidden h-11 items-center gap-2 rounded-xl px-5 text-[15px] font-bold text-white transition-transform active:scale-[0.98] disabled:opacity-50 sm:flex"
           >
             <Printer className="size-[18px]" />
-            <span className="sm:hidden">Imprimir</span>
-            <span className="hidden sm:inline">Imprimir o guardar PDF</span>
+            Imprimir o guardar PDF
           </button>
         </div>
       </header>
@@ -55,7 +54,11 @@ export default function PosterPage({
         )}
         {report && (
           <>
-            <p className="text-muted-foreground text-center text-sm print:hidden">
+            <p className="text-muted-foreground text-center text-sm sm:hidden">
+              Sacale una captura al cartel y compartila en los grupos del
+              barrio!
+            </p>
+            <p className="text-muted-foreground hidden text-center text-sm sm:block print:hidden">
               Tamaño A4. Para el PDF, elegí &quot;Guardar como PDF&quot; en la
               ventana de impresión.
             </p>

@@ -77,7 +77,7 @@ export const Poster = ({
           className="h-[4cqw] w-auto"
         />
         <span className="text-[2.8cqw] font-semibold text-white/85">
-          Mascotas perdidas y encontradas de Bernal
+          Mascotas perdidas en Bernal
         </span>
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-[2.4cqw] px-[7cqw] pt-[4cqw] pb-[5cqw]">
