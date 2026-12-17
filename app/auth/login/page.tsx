@@ -122,6 +122,9 @@ export const Login = () => {
                 )}
               />
             </FieldGroup>
+            {form.formState.errors.root && (
+              <FieldError errors={[form.formState.errors.root]} className="mt-4" />
+            )}
           </form>
 
           <Button
