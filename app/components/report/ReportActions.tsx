@@ -72,7 +72,7 @@ export const ReportActions = ({
           Imprimir cartel con QR
         </Link>
         <p className="text-muted-foreground text-[13px] leading-snug">
-          Compartilo en los grupos del barrio: es lo que más ayuda.
+          Compartilo en los grupos del barrio
         </p>
       </div>
     );

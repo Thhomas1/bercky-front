@@ -10,7 +10,7 @@ export function AuthAside() {
           Bernal, Quilmes
         </span>
         <p className="font-display text-brand mt-5 max-w-md text-4xl leading-[1.05] font-extrabold tracking-[-0.02em] lg:text-5xl">
-          Entre vecinos, cada mascota vuelve a casa.
+          Entre vecinos cada mascota vuelve a casa.
         </p>
       </div>
       <EsandiScene className="absolute inset-0" />
